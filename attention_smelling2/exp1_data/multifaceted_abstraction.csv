@@ -1,0 +1,1280 @@
+llm_raw_response,llm_user_msg,llm_error,class_source_code,llm_classification,is_multi_abstraction,llm_error_type,llm_prompt_messages,llm_payload,llm_full_prompt,raw_llm_response
+"YES I found bad smells, the bad smells are: 1. Long method","/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/04 desc  : </pre>
+ */
+public class ClearCacheDebug extends AbsToolDebug {
+  private ThreadUtils.SimpleTask<Long> clearCacheTask;
+  @Override public void onAppCreate(  Context context){
+  }
+  @Override public int getIcon(){
+    return R.drawable.du_ic_debug_clear_cache;
+  }
+  @Override public int getName(){
+    return R.string.du_clear_cache;
+  }
+  @Override public void onClick(  View view){
+    clearCache();
+  }
+  private void clearCache(){
+    DebugMenu.getInstance().dismiss();
+    if (clearCacheTask != null && !clearCacheTask.isDone()) {
+      ToastUtils.showShort(""Cleaning..."");
+      return;
+    }
+    clearCacheTask=createClearCacheTask();
+    ThreadUtils.executeByIo(clearCacheTask);
+  }
+  private ThreadUtils.SimpleTask<Long> createClearCacheTask(){
+    return new ThreadUtils.SimpleTask<Long>(){
+      @Override public Long doInBackground() throws Throwable {
+        try {
+          long len=0;
+          File appDataDir=new File(PathUtils.getInternalAppDataPath());
+          if (appDataDir.exists()) {
+            String[] names=appDataDir.list();
+            for (            String name : names) {
+              if (!name.equals(""lib"")) {
+                File file=new File(appDataDir,name);
+                len+=FileUtils.getLength(file);
+                FileUtils.delete(file);
+                LogUtils.i(""「"" + file + ""」 was deleted."");
+              }
+            }
+          }
+          String externalAppCachePath=PathUtils.getExternalAppCachePath();
+          len+=FileUtils.getLength(externalAppCachePath);
+          FileUtils.delete(externalAppCachePath);
+          LogUtils.i(""「"" + externalAppCachePath + ""」 was deleted."");
+          return len;
+        }
+ catch (        Exception e) {
+          ToastUtils.showLong(e.toString());
+          return -1L;
+        }
+      }
+      @Override public void onSuccess(      Long result){
+        if (result != -1) {
+          ToastUtils.showLong(""Clear Cache: "" + ConvertUtils.byte2FitMemorySize(result));
+        }
+      }
+    }
+;
+  }
+}",,"/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/04 desc  : </pre>
+ */
+public class ClearCacheDebug extends AbsToolDebug {
+  private ThreadUtils.SimpleTask<Long> clearCacheTask;
+  @Override public void onAppCreate(  Context context){
+  }
+  @Override public int getIcon(){
+    return R.drawable.du_ic_debug_clear_cache;
+  }
+  @Override public int getName(){
+    return R.string.du_clear_cache;
+  }
+  @Override public void onClick(  View view){
+    clearCache();
+  }
+  private void clearCache(){
+    DebugMenu.getInstance().dismiss();
+    if (clearCacheTask != null && !clearCacheTask.isDone()) {
+      ToastUtils.showShort(""Cleaning..."");
+      return;
+    }
+    clearCacheTask=createClearCacheTask();
+    ThreadUtils.executeByIo(clearCacheTask);
+  }
+  private ThreadUtils.SimpleTask<Long> createClearCacheTask(){
+    return new ThreadUtils.SimpleTask<Long>(){
+      @Override public Long doInBackground() throws Throwable {
+        try {
+          long len=0;
+          File appDataDir=new File(PathUtils.getInternalAppDataPath());
+          if (appDataDir.exists()) {
+            String[] names=appDataDir.list();
+            for (            String name : names) {
+              if (!name.equals(""lib"")) {
+                File file=new File(appDataDir,name);
+                len+=FileUtils.getLength(file);
+                FileUtils.delete(file);
+                LogUtils.i(""「"" + file + ""」 was deleted."");
+              }
+            }
+          }
+          String externalAppCachePath=PathUtils.getExternalAppCachePath();
+          len+=FileUtils.getLength(externalAppCachePath);
+          FileUtils.delete(externalAppCachePath);
+          LogUtils.i(""「"" + externalAppCachePath + ""」 was deleted."");
+          return len;
+        }
+ catch (        Exception e) {
+          ToastUtils.showLong(e.toString());
+          return -1L;
+        }
+      }
+      @Override public void onSuccess(      Long result){
+        if (result != -1) {
+          ToastUtils.showLong(""Clear Cache: "" + ConvertUtils.byte2FitMemorySize(result));
+        }
+      }
+    }
+;
+  }
+}",False,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/04 desc  : </pre>\n */\npublic class ClearCacheDebug extends AbsToolDebug {\n  private ThreadUtils.SimpleTask<Long> clearCacheTask;\n  @Override public void onAppCreate(  Context context){\n  }\n  @Override public int getIcon(){\n    return R.drawable.du_ic_debug_clear_cache;\n  }\n  @Override public int getName(){\n    return R.string.du_clear_cache;\n  }\n  @Override public void onClick(  View view){\n    clearCache();\n  }\n  private void clearCache(){\n    DebugMenu.getInstance().dismiss();\n    if (clearCacheTask != null && !clearCacheTask.isDone()) {\n      ToastUtils.showShort(\""Cleaning...\"");\n      return;\n    }\n    clearCacheTask=createClearCacheTask();\n    ThreadUtils.executeByIo(clearCacheTask);\n  }\n  private ThreadUtils.SimpleTask<Long> createClearCacheTask(){\n    return new ThreadUtils.SimpleTask<Long>(){\n      @Override public Long doInBackground() throws Throwable {\n        try {\n          long len=0;\n          File appDataDir=new File(PathUtils.getInternalAppDataPath());\n          if (appDataDir.exists()) {\n            String[] names=appDataDir.list();\n            for (            String name : names) {\n              if (!name.equals(\""lib\"")) {\n                File file=new File(appDataDir,name);\n                len+=FileUtils.getLength(file);\n                FileUtils.delete(file);\n                LogUtils.i(\""\u300c\"" + file + \""\u300d was deleted.\"");\n              }\n            }\n          }\n          String externalAppCachePath=PathUtils.getExternalAppCachePath();\n          len+=FileUtils.getLength(externalAppCachePath);\n          FileUtils.delete(externalAppCachePath);\n          LogUtils.i(\""\u300c\"" + externalAppCachePath + \""\u300d was deleted.\"");\n          return len;\n        }\n catch (        Exception e) {\n          ToastUtils.showLong(e.toString());\n          return -1L;\n        }\n      }\n      @Override public void onSuccess(      Long result){\n        if (result != -1) {\n          ToastUtils.showLong(\""Clear Cache: \"" + ConvertUtils.byte2FitMemorySize(result));\n        }\n      }\n    }\n;\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/04 desc  : </pre>\n */\npublic class ClearCacheDebug extends AbsToolDebug {\n  private ThreadUtils.SimpleTask<Long> clearCacheTask;\n  @Override public void onAppCreate(  Context context){\n  }\n  @Override public int getIcon(){\n    return R.drawable.du_ic_debug_clear_cache;\n  }\n  @Override public int getName(){\n    return R.string.du_clear_cache;\n  }\n  @Override public void onClick(  View view){\n    clearCache();\n  }\n  private void clearCache(){\n    DebugMenu.getInstance().dismiss();\n    if (clearCacheTask != null && !clearCacheTask.isDone()) {\n      ToastUtils.showShort(\""Cleaning...\"");\n      return;\n    }\n    clearCacheTask=createClearCacheTask();\n    ThreadUtils.executeByIo(clearCacheTask);\n  }\n  private ThreadUtils.SimpleTask<Long> createClearCacheTask(){\n    return new ThreadUtils.SimpleTask<Long>(){\n      @Override public Long doInBackground() throws Throwable {\n        try {\n          long len=0;\n          File appDataDir=new File(PathUtils.getInternalAppDataPath());\n          if (appDataDir.exists()) {\n            String[] names=appDataDir.list();\n            for (            String name : names) {\n              if (!name.equals(\""lib\"")) {\n                File file=new File(appDataDir,name);\n                len+=FileUtils.getLength(file);\n                FileUtils.delete(file);\n                LogUtils.i(\""\u300c\"" + file + \""\u300d was deleted.\"");\n              }\n            }\n          }\n          String externalAppCachePath=PathUtils.getExternalAppCachePath();\n          len+=FileUtils.getLength(externalAppCachePath);\n          FileUtils.delete(externalAppCachePath);\n          LogUtils.i(\""\u300c\"" + externalAppCachePath + \""\u300d was deleted.\"");\n          return len;\n        }\n catch (        Exception e) {\n          ToastUtils.showLong(e.toString());\n          return -1L;\n        }\n      }\n      @Override public void onSuccess(      Long result){\n        if (result != -1) {\n          ToastUtils.showLong(\""Clear Cache: \"" + ConvertUtils.byte2FitMemorySize(result));\n        }\n      }\n    }\n;\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/04 desc  : </pre>
+ */
+public class ClearCacheDebug extends AbsToolDebug {
+  private ThreadUtils.SimpleTask<Long> clearCacheTask;
+  @Override public void onAppCreate(  Context context){
+  }
+  @Override public int getIcon(){
+    return R.drawable.du_ic_debug_clear_cache;
+  }
+  @Override public int getName(){
+    return R.string.du_clear_cache;
+  }
+  @Override public void onClick(  View view){
+    clearCache();
+  }
+  private void clearCache(){
+    DebugMenu.getInstance().dismiss();
+    if (clearCacheTask != null && !clearCacheTask.isDone()) {
+      ToastUtils.showShort(""Cleaning..."");
+      return;
+    }
+    clearCacheTask=createClearCacheTask();
+    ThreadUtils.executeByIo(clearCacheTask);
+  }
+  private ThreadUtils.SimpleTask<Long> createClearCacheTask(){
+    return new ThreadUtils.SimpleTask<Long>(){
+      @Override public Long doInBackground() throws Throwable {
+        try {
+          long len=0;
+          File appDataDir=new File(PathUtils.getInternalAppDataPath());
+          if (appDataDir.exists()) {
+            String[] names=appDataDir.list();
+            for (            String name : names) {
+              if (!name.equals(""lib"")) {
+                File file=new File(appDataDir,name);
+                len+=FileUtils.getLength(file);
+                FileUtils.delete(file);
+                LogUtils.i(""「"" + file + ""」 was deleted."");
+              }
+            }
+          }
+          String externalAppCachePath=PathUtils.getExternalAppCachePath();
+          len+=FileUtils.getLength(externalAppCachePath);
+          FileUtils.delete(externalAppCachePath);
+          LogUtils.i(""「"" + externalAppCachePath + ""」 was deleted."");
+          return len;
+        }
+ catch (        Exception e) {
+          ToastUtils.showLong(e.toString());
+          return -1L;
+        }
+      }
+      @Override public void onSuccess(      Long result){
+        if (result != -1) {
+          ToastUtils.showLong(""Clear Cache: "" + ConvertUtils.byte2FitMemorySize(result));
+        }
+      }
+    }
+;
+  }
+}","YES I found bad smells, the bad smells are: 1. Long method"
+YES I found bad smells; the bad smells are: 1. Long Parameter List,"/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/11/18 desc  : </pre>
+ */
+public class CommonDialogContent extends BaseDialogFragment {
+  private RelativeLayout cdcTitleRl;
+  private TextView cdcTitleTv;
+  private RelativeLayout cdcContentRl;
+  private TextView cdcContentTv;
+  private RelativeLayout cdcBottomRl;
+  private TextView cdcBottomPositiveTv;
+  private TextView cdcBottomNegativeTv;
+  public CommonDialogContent init(  Context context,  final CharSequence title,  final CharSequence content,  final Pair<CharSequence,View.OnClickListener> positiveBtnAction,  final Pair<CharSequence,View.OnClickListener> negativeBtnAction){
+    super.init(context,new DialogLayoutCallback(){
+      @Override public int bindTheme(){
+        return R.style.CommonContentDialogStyle;
+      }
+      @Override public int bindLayout(){
+        return R.layout.common_dialog_content;
+      }
+      @Override public void initView(      final BaseDialogFragment dialog,      View contentView){
+        cdcTitleRl=contentView.findViewById(R.id.cdcTitleRl);
+        cdcTitleTv=contentView.findViewById(R.id.cdcTitleTv);
+        cdcContentRl=contentView.findViewById(R.id.cdcContentRl);
+        cdcContentTv=contentView.findViewById(R.id.cdcContentTv);
+        cdcBottomRl=contentView.findViewById(R.id.cdcBottomRl);
+        cdcBottomPositiveTv=contentView.findViewById(R.id.cdcBottomPositiveTv);
+        cdcBottomNegativeTv=contentView.findViewById(R.id.cdcBottomNegativeTv);
+        if (TextUtils.isEmpty(title)) {
+          cdcTitleRl.setVisibility(View.GONE);
+        }
+ else {
+          cdcTitleTv.setText(title);
+        }
+        if (TextUtils.isEmpty(content)) {
+          cdcContentRl.setVisibility(View.GONE);
+        }
+ else {
+          cdcContentTv.setText(content);
+        }
+        if (positiveBtnAction == null && negativeBtnAction == null) {
+          cdcBottomRl.setVisibility(View.GONE);
+        }
+ else {
+          if (positiveBtnAction != null) {
+            ClickUtils.applyPressedBgDark(cdcBottomPositiveTv);
+            cdcBottomPositiveTv.setText(positiveBtnAction.first);
+            cdcBottomPositiveTv.setOnClickListener(new View.OnClickListener(){
+              @Override public void onClick(              View v){
+                dismiss();
+                positiveBtnAction.second.onClick(v);
+              }
+            }
+);
+          }
+          if (negativeBtnAction != null) {
+            ClickUtils.applyPressedBgDark(cdcBottomNegativeTv);
+            cdcBottomNegativeTv.setText(negativeBtnAction.first);
+            cdcBottomNegativeTv.setOnClickListener(new View.OnClickListener(){
+              @Override public void onClick(              View v){
+                dismiss();
+                negativeBtnAction.second.onClick(v);
+              }
+            }
+);
+          }
+        }
+      }
+      @Override public void setWindowStyle(      Window window){
+      }
+      @Override public void onCancel(      BaseDialogFragment dialog){
+      }
+      @Override public void onDismiss(      BaseDialogFragment dialog){
+      }
+    }
+);
+    return this;
+  }
+}",,"/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/11/18 desc  : </pre>
+ */
+public class CommonDialogContent extends BaseDialogFragment {
+  private RelativeLayout cdcTitleRl;
+  private TextView cdcTitleTv;
+  private RelativeLayout cdcContentRl;
+  private TextView cdcContentTv;
+  private RelativeLayout cdcBottomRl;
+  private TextView cdcBottomPositiveTv;
+  private TextView cdcBottomNegativeTv;
+  public CommonDialogContent init(  Context context,  final CharSequence title,  final CharSequence content,  final Pair<CharSequence,View.OnClickListener> positiveBtnAction,  final Pair<CharSequence,View.OnClickListener> negativeBtnAction){
+    super.init(context,new DialogLayoutCallback(){
+      @Override public int bindTheme(){
+        return R.style.CommonContentDialogStyle;
+      }
+      @Override public int bindLayout(){
+        return R.layout.common_dialog_content;
+      }
+      @Override public void initView(      final BaseDialogFragment dialog,      View contentView){
+        cdcTitleRl=contentView.findViewById(R.id.cdcTitleRl);
+        cdcTitleTv=contentView.findViewById(R.id.cdcTitleTv);
+        cdcContentRl=contentView.findViewById(R.id.cdcContentRl);
+        cdcContentTv=contentView.findViewById(R.id.cdcContentTv);
+        cdcBottomRl=contentView.findViewById(R.id.cdcBottomRl);
+        cdcBottomPositiveTv=contentView.findViewById(R.id.cdcBottomPositiveTv);
+        cdcBottomNegativeTv=contentView.findViewById(R.id.cdcBottomNegativeTv);
+        if (TextUtils.isEmpty(title)) {
+          cdcTitleRl.setVisibility(View.GONE);
+        }
+ else {
+          cdcTitleTv.setText(title);
+        }
+        if (TextUtils.isEmpty(content)) {
+          cdcContentRl.setVisibility(View.GONE);
+        }
+ else {
+          cdcContentTv.setText(content);
+        }
+        if (positiveBtnAction == null && negativeBtnAction == null) {
+          cdcBottomRl.setVisibility(View.GONE);
+        }
+ else {
+          if (positiveBtnAction != null) {
+            ClickUtils.applyPressedBgDark(cdcBottomPositiveTv);
+            cdcBottomPositiveTv.setText(positiveBtnAction.first);
+            cdcBottomPositiveTv.setOnClickListener(new View.OnClickListener(){
+              @Override public void onClick(              View v){
+                dismiss();
+                positiveBtnAction.second.onClick(v);
+              }
+            }
+);
+          }
+          if (negativeBtnAction != null) {
+            ClickUtils.applyPressedBgDark(cdcBottomNegativeTv);
+            cdcBottomNegativeTv.setText(negativeBtnAction.first);
+            cdcBottomNegativeTv.setOnClickListener(new View.OnClickListener(){
+              @Override public void onClick(              View v){
+                dismiss();
+                negativeBtnAction.second.onClick(v);
+              }
+            }
+);
+          }
+        }
+      }
+      @Override public void setWindowStyle(      Window window){
+      }
+      @Override public void onCancel(      BaseDialogFragment dialog){
+      }
+      @Override public void onDismiss(      BaseDialogFragment dialog){
+      }
+    }
+);
+    return this;
+  }
+}",False,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/11/18 desc  : </pre>\n */\npublic class CommonDialogContent extends BaseDialogFragment {\n  private RelativeLayout cdcTitleRl;\n  private TextView cdcTitleTv;\n  private RelativeLayout cdcContentRl;\n  private TextView cdcContentTv;\n  private RelativeLayout cdcBottomRl;\n  private TextView cdcBottomPositiveTv;\n  private TextView cdcBottomNegativeTv;\n  public CommonDialogContent init(  Context context,  final CharSequence title,  final CharSequence content,  final Pair<CharSequence,View.OnClickListener> positiveBtnAction,  final Pair<CharSequence,View.OnClickListener> negativeBtnAction){\n    super.init(context,new DialogLayoutCallback(){\n      @Override public int bindTheme(){\n        return R.style.CommonContentDialogStyle;\n      }\n      @Override public int bindLayout(){\n        return R.layout.common_dialog_content;\n      }\n      @Override public void initView(      final BaseDialogFragment dialog,      View contentView){\n        cdcTitleRl=contentView.findViewById(R.id.cdcTitleRl);\n        cdcTitleTv=contentView.findViewById(R.id.cdcTitleTv);\n        cdcContentRl=contentView.findViewById(R.id.cdcContentRl);\n        cdcContentTv=contentView.findViewById(R.id.cdcContentTv);\n        cdcBottomRl=contentView.findViewById(R.id.cdcBottomRl);\n        cdcBottomPositiveTv=contentView.findViewById(R.id.cdcBottomPositiveTv);\n        cdcBottomNegativeTv=contentView.findViewById(R.id.cdcBottomNegativeTv);\n        if (TextUtils.isEmpty(title)) {\n          cdcTitleRl.setVisibility(View.GONE);\n        }\n else {\n          cdcTitleTv.setText(title);\n        }\n        if (TextUtils.isEmpty(content)) {\n          cdcContentRl.setVisibility(View.GONE);\n        }\n else {\n          cdcContentTv.setText(content);\n        }\n        if (positiveBtnAction == null && negativeBtnAction == null) {\n          cdcBottomRl.setVisibility(View.GONE);\n        }\n else {\n          if (positiveBtnAction != null) {\n            ClickUtils.applyPressedBgDark(cdcBottomPositiveTv);\n            cdcBottomPositiveTv.setText(positiveBtnAction.first);\n            cdcBottomPositiveTv.setOnClickListener(new View.OnClickListener(){\n              @Override public void onClick(              View v){\n                dismiss();\n                positiveBtnAction.second.onClick(v);\n              }\n            }\n);\n          }\n          if (negativeBtnAction != null) {\n            ClickUtils.applyPressedBgDark(cdcBottomNegativeTv);\n            cdcBottomNegativeTv.setText(negativeBtnAction.first);\n            cdcBottomNegativeTv.setOnClickListener(new View.OnClickListener(){\n              @Override public void onClick(              View v){\n                dismiss();\n                negativeBtnAction.second.onClick(v);\n              }\n            }\n);\n          }\n        }\n      }\n      @Override public void setWindowStyle(      Window window){\n      }\n      @Override public void onCancel(      BaseDialogFragment dialog){\n      }\n      @Override public void onDismiss(      BaseDialogFragment dialog){\n      }\n    }\n);\n    return this;\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/11/18 desc  : </pre>\n */\npublic class CommonDialogContent extends BaseDialogFragment {\n  private RelativeLayout cdcTitleRl;\n  private TextView cdcTitleTv;\n  private RelativeLayout cdcContentRl;\n  private TextView cdcContentTv;\n  private RelativeLayout cdcBottomRl;\n  private TextView cdcBottomPositiveTv;\n  private TextView cdcBottomNegativeTv;\n  public CommonDialogContent init(  Context context,  final CharSequence title,  final CharSequence content,  final Pair<CharSequence,View.OnClickListener> positiveBtnAction,  final Pair<CharSequence,View.OnClickListener> negativeBtnAction){\n    super.init(context,new DialogLayoutCallback(){\n      @Override public int bindTheme(){\n        return R.style.CommonContentDialogStyle;\n      }\n      @Override public int bindLayout(){\n        return R.layout.common_dialog_content;\n      }\n      @Override public void initView(      final BaseDialogFragment dialog,      View contentView){\n        cdcTitleRl=contentView.findViewById(R.id.cdcTitleRl);\n        cdcTitleTv=contentView.findViewById(R.id.cdcTitleTv);\n        cdcContentRl=contentView.findViewById(R.id.cdcContentRl);\n        cdcContentTv=contentView.findViewById(R.id.cdcContentTv);\n        cdcBottomRl=contentView.findViewById(R.id.cdcBottomRl);\n        cdcBottomPositiveTv=contentView.findViewById(R.id.cdcBottomPositiveTv);\n        cdcBottomNegativeTv=contentView.findViewById(R.id.cdcBottomNegativeTv);\n        if (TextUtils.isEmpty(title)) {\n          cdcTitleRl.setVisibility(View.GONE);\n        }\n else {\n          cdcTitleTv.setText(title);\n        }\n        if (TextUtils.isEmpty(content)) {\n          cdcContentRl.setVisibility(View.GONE);\n        }\n else {\n          cdcContentTv.setText(content);\n        }\n        if (positiveBtnAction == null && negativeBtnAction == null) {\n          cdcBottomRl.setVisibility(View.GONE);\n        }\n else {\n          if (positiveBtnAction != null) {\n            ClickUtils.applyPressedBgDark(cdcBottomPositiveTv);\n            cdcBottomPositiveTv.setText(positiveBtnAction.first);\n            cdcBottomPositiveTv.setOnClickListener(new View.OnClickListener(){\n              @Override public void onClick(              View v){\n                dismiss();\n                positiveBtnAction.second.onClick(v);\n              }\n            }\n);\n          }\n          if (negativeBtnAction != null) {\n            ClickUtils.applyPressedBgDark(cdcBottomNegativeTv);\n            cdcBottomNegativeTv.setText(negativeBtnAction.first);\n            cdcBottomNegativeTv.setOnClickListener(new View.OnClickListener(){\n              @Override public void onClick(              View v){\n                dismiss();\n                negativeBtnAction.second.onClick(v);\n              }\n            }\n);\n          }\n        }\n      }\n      @Override public void setWindowStyle(      Window window){\n      }\n      @Override public void onCancel(      BaseDialogFragment dialog){\n      }\n      @Override public void onDismiss(      BaseDialogFragment dialog){\n      }\n    }\n);\n    return this;\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/11/18 desc  : </pre>
+ */
+public class CommonDialogContent extends BaseDialogFragment {
+  private RelativeLayout cdcTitleRl;
+  private TextView cdcTitleTv;
+  private RelativeLayout cdcContentRl;
+  private TextView cdcContentTv;
+  private RelativeLayout cdcBottomRl;
+  private TextView cdcBottomPositiveTv;
+  private TextView cdcBottomNegativeTv;
+  public CommonDialogContent init(  Context context,  final CharSequence title,  final CharSequence content,  final Pair<CharSequence,View.OnClickListener> positiveBtnAction,  final Pair<CharSequence,View.OnClickListener> negativeBtnAction){
+    super.init(context,new DialogLayoutCallback(){
+      @Override public int bindTheme(){
+        return R.style.CommonContentDialogStyle;
+      }
+      @Override public int bindLayout(){
+        return R.layout.common_dialog_content;
+      }
+      @Override public void initView(      final BaseDialogFragment dialog,      View contentView){
+        cdcTitleRl=contentView.findViewById(R.id.cdcTitleRl);
+        cdcTitleTv=contentView.findViewById(R.id.cdcTitleTv);
+        cdcContentRl=contentView.findViewById(R.id.cdcContentRl);
+        cdcContentTv=contentView.findViewById(R.id.cdcContentTv);
+        cdcBottomRl=contentView.findViewById(R.id.cdcBottomRl);
+        cdcBottomPositiveTv=contentView.findViewById(R.id.cdcBottomPositiveTv);
+        cdcBottomNegativeTv=contentView.findViewById(R.id.cdcBottomNegativeTv);
+        if (TextUtils.isEmpty(title)) {
+          cdcTitleRl.setVisibility(View.GONE);
+        }
+ else {
+          cdcTitleTv.setText(title);
+        }
+        if (TextUtils.isEmpty(content)) {
+          cdcContentRl.setVisibility(View.GONE);
+        }
+ else {
+          cdcContentTv.setText(content);
+        }
+        if (positiveBtnAction == null && negativeBtnAction == null) {
+          cdcBottomRl.setVisibility(View.GONE);
+        }
+ else {
+          if (positiveBtnAction != null) {
+            ClickUtils.applyPressedBgDark(cdcBottomPositiveTv);
+            cdcBottomPositiveTv.setText(positiveBtnAction.first);
+            cdcBottomPositiveTv.setOnClickListener(new View.OnClickListener(){
+              @Override public void onClick(              View v){
+                dismiss();
+                positiveBtnAction.second.onClick(v);
+              }
+            }
+);
+          }
+          if (negativeBtnAction != null) {
+            ClickUtils.applyPressedBgDark(cdcBottomNegativeTv);
+            cdcBottomNegativeTv.setText(negativeBtnAction.first);
+            cdcBottomNegativeTv.setOnClickListener(new View.OnClickListener(){
+              @Override public void onClick(              View v){
+                dismiss();
+                negativeBtnAction.second.onClick(v);
+              }
+            }
+);
+          }
+        }
+      }
+      @Override public void setWindowStyle(      Window window){
+      }
+      @Override public void onCancel(      BaseDialogFragment dialog){
+      }
+      @Override public void onDismiss(      BaseDialogFragment dialog){
+      }
+    }
+);
+    return this;
+  }
+}",YES I found bad smells; the bad smells are: 1. Long Parameter List
+"NO, I did not find any bad smell","/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/08 desc  : </pre>
+ */
+public class FileHelper {
+  public static final int IMAGE=0;
+  public static final int SP=1;
+  public static final int UTF8=2;
+  public static final int UNKNOWN=-1;
+  @IntDef({IMAGE,SP,UTF8,UNKNOWN}) @Retention(RetentionPolicy.SOURCE) public @interface FileType {}
+  @FileType public static int getFileType(  String path){
+    return getFileType(FileUtils.getFileByPath(path));
+  }
+  @FileType public static int getFileType(  File file){
+    if (!FileUtils.isFileExists(file))     return UNKNOWN;
+    if (ImageUtils.isImage(file)) {
+      return IMAGE;
+    }
+    if (FileUtils.getFileExtension(file).equals(""xml"")) {
+      File parentFile=file.getParentFile();
+      if (parentFile != null) {
+        if (StringUtils.equals(parentFile.getName(),""shared_prefs"")) {
+          return SP;
+        }
+      }
+    }
+    if (FileUtils.isUtf8(file)) {
+      return UTF8;
+    }
+    return UNKNOWN;
+  }
+}",,"/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/08 desc  : </pre>
+ */
+public class FileHelper {
+  public static final int IMAGE=0;
+  public static final int SP=1;
+  public static final int UTF8=2;
+  public static final int UNKNOWN=-1;
+  @IntDef({IMAGE,SP,UTF8,UNKNOWN}) @Retention(RetentionPolicy.SOURCE) public @interface FileType {}
+  @FileType public static int getFileType(  String path){
+    return getFileType(FileUtils.getFileByPath(path));
+  }
+  @FileType public static int getFileType(  File file){
+    if (!FileUtils.isFileExists(file))     return UNKNOWN;
+    if (ImageUtils.isImage(file)) {
+      return IMAGE;
+    }
+    if (FileUtils.getFileExtension(file).equals(""xml"")) {
+      File parentFile=file.getParentFile();
+      if (parentFile != null) {
+        if (StringUtils.equals(parentFile.getName(),""shared_prefs"")) {
+          return SP;
+        }
+      }
+    }
+    if (FileUtils.isUtf8(file)) {
+      return UTF8;
+    }
+    return UNKNOWN;
+  }
+}",False,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/08 desc  : </pre>\n */\npublic class FileHelper {\n  public static final int IMAGE=0;\n  public static final int SP=1;\n  public static final int UTF8=2;\n  public static final int UNKNOWN=-1;\n  @IntDef({IMAGE,SP,UTF8,UNKNOWN}) @Retention(RetentionPolicy.SOURCE) public @interface FileType {}\n  @FileType public static int getFileType(  String path){\n    return getFileType(FileUtils.getFileByPath(path));\n  }\n  @FileType public static int getFileType(  File file){\n    if (!FileUtils.isFileExists(file))     return UNKNOWN;\n    if (ImageUtils.isImage(file)) {\n      return IMAGE;\n    }\n    if (FileUtils.getFileExtension(file).equals(\""xml\"")) {\n      File parentFile=file.getParentFile();\n      if (parentFile != null) {\n        if (StringUtils.equals(parentFile.getName(),\""shared_prefs\"")) {\n          return SP;\n        }\n      }\n    }\n    if (FileUtils.isUtf8(file)) {\n      return UTF8;\n    }\n    return UNKNOWN;\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/08 desc  : </pre>\n */\npublic class FileHelper {\n  public static final int IMAGE=0;\n  public static final int SP=1;\n  public static final int UTF8=2;\n  public static final int UNKNOWN=-1;\n  @IntDef({IMAGE,SP,UTF8,UNKNOWN}) @Retention(RetentionPolicy.SOURCE) public @interface FileType {}\n  @FileType public static int getFileType(  String path){\n    return getFileType(FileUtils.getFileByPath(path));\n  }\n  @FileType public static int getFileType(  File file){\n    if (!FileUtils.isFileExists(file))     return UNKNOWN;\n    if (ImageUtils.isImage(file)) {\n      return IMAGE;\n    }\n    if (FileUtils.getFileExtension(file).equals(\""xml\"")) {\n      File parentFile=file.getParentFile();\n      if (parentFile != null) {\n        if (StringUtils.equals(parentFile.getName(),\""shared_prefs\"")) {\n          return SP;\n        }\n      }\n    }\n    if (FileUtils.isUtf8(file)) {\n      return UTF8;\n    }\n    return UNKNOWN;\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/08 desc  : </pre>
+ */
+public class FileHelper {
+  public static final int IMAGE=0;
+  public static final int SP=1;
+  public static final int UTF8=2;
+  public static final int UNKNOWN=-1;
+  @IntDef({IMAGE,SP,UTF8,UNKNOWN}) @Retention(RetentionPolicy.SOURCE) public @interface FileType {}
+  @FileType public static int getFileType(  String path){
+    return getFileType(FileUtils.getFileByPath(path));
+  }
+  @FileType public static int getFileType(  File file){
+    if (!FileUtils.isFileExists(file))     return UNKNOWN;
+    if (ImageUtils.isImage(file)) {
+      return IMAGE;
+    }
+    if (FileUtils.getFileExtension(file).equals(""xml"")) {
+      File parentFile=file.getParentFile();
+      if (parentFile != null) {
+        if (StringUtils.equals(parentFile.getName(),""shared_prefs"")) {
+          return SP;
+        }
+      }
+    }
+    if (FileUtils.isUtf8(file)) {
+      return UTF8;
+    }
+    return UNKNOWN;
+  }
+}","NO, I did not find any bad smell"
+"NO, I did not find any bad smell","/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>
+ */
+public class DeviceInfoFloatView extends BaseContentFloatView<DeviceInfoFloatView> {
+  private RecyclerView deviceInfoRv;
+  @Override public int bindTitle(){
+    return R.string.du_device_info;
+  }
+  @Override public int bindContentLayout(){
+    return R.layout.du_debug_device_info;
+  }
+  @Override public void initContentView(){
+    deviceInfoRv=findViewById(R.id.deviceInfoRv);
+    final BaseItemAdapter<DeviceInfoItem> adapter=new BaseItemAdapter<>();
+    adapter.setItems(DeviceInfoItem.getAppInfoItems());
+    deviceInfoRv.setAdapter(adapter);
+    deviceInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));
+    deviceInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));
+    getContentView().setOnRefreshListener(deviceInfoRv,new OnRefreshListener(){
+      @Override public void onRefresh(      final BaseContentFloatView floatView){
+        adapter.setItems(DeviceInfoItem.getAppInfoItems());
+        adapter.notifyDataSetChanged();
+        floatView.closeRefresh();
+      }
+    }
+);
+  }
+}",,"/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>
+ */
+public class DeviceInfoFloatView extends BaseContentFloatView<DeviceInfoFloatView> {
+  private RecyclerView deviceInfoRv;
+  @Override public int bindTitle(){
+    return R.string.du_device_info;
+  }
+  @Override public int bindContentLayout(){
+    return R.layout.du_debug_device_info;
+  }
+  @Override public void initContentView(){
+    deviceInfoRv=findViewById(R.id.deviceInfoRv);
+    final BaseItemAdapter<DeviceInfoItem> adapter=new BaseItemAdapter<>();
+    adapter.setItems(DeviceInfoItem.getAppInfoItems());
+    deviceInfoRv.setAdapter(adapter);
+    deviceInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));
+    deviceInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));
+    getContentView().setOnRefreshListener(deviceInfoRv,new OnRefreshListener(){
+      @Override public void onRefresh(      final BaseContentFloatView floatView){
+        adapter.setItems(DeviceInfoItem.getAppInfoItems());
+        adapter.notifyDataSetChanged();
+        floatView.closeRefresh();
+      }
+    }
+);
+  }
+}",False,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>\n */\npublic class DeviceInfoFloatView extends BaseContentFloatView<DeviceInfoFloatView> {\n  private RecyclerView deviceInfoRv;\n  @Override public int bindTitle(){\n    return R.string.du_device_info;\n  }\n  @Override public int bindContentLayout(){\n    return R.layout.du_debug_device_info;\n  }\n  @Override public void initContentView(){\n    deviceInfoRv=findViewById(R.id.deviceInfoRv);\n    final BaseItemAdapter<DeviceInfoItem> adapter=new BaseItemAdapter<>();\n    adapter.setItems(DeviceInfoItem.getAppInfoItems());\n    deviceInfoRv.setAdapter(adapter);\n    deviceInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));\n    deviceInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));\n    getContentView().setOnRefreshListener(deviceInfoRv,new OnRefreshListener(){\n      @Override public void onRefresh(      final BaseContentFloatView floatView){\n        adapter.setItems(DeviceInfoItem.getAppInfoItems());\n        adapter.notifyDataSetChanged();\n        floatView.closeRefresh();\n      }\n    }\n);\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>\n */\npublic class DeviceInfoFloatView extends BaseContentFloatView<DeviceInfoFloatView> {\n  private RecyclerView deviceInfoRv;\n  @Override public int bindTitle(){\n    return R.string.du_device_info;\n  }\n  @Override public int bindContentLayout(){\n    return R.layout.du_debug_device_info;\n  }\n  @Override public void initContentView(){\n    deviceInfoRv=findViewById(R.id.deviceInfoRv);\n    final BaseItemAdapter<DeviceInfoItem> adapter=new BaseItemAdapter<>();\n    adapter.setItems(DeviceInfoItem.getAppInfoItems());\n    deviceInfoRv.setAdapter(adapter);\n    deviceInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));\n    deviceInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));\n    getContentView().setOnRefreshListener(deviceInfoRv,new OnRefreshListener(){\n      @Override public void onRefresh(      final BaseContentFloatView floatView){\n        adapter.setItems(DeviceInfoItem.getAppInfoItems());\n        adapter.notifyDataSetChanged();\n        floatView.closeRefresh();\n      }\n    }\n);\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>
+ */
+public class DeviceInfoFloatView extends BaseContentFloatView<DeviceInfoFloatView> {
+  private RecyclerView deviceInfoRv;
+  @Override public int bindTitle(){
+    return R.string.du_device_info;
+  }
+  @Override public int bindContentLayout(){
+    return R.layout.du_debug_device_info;
+  }
+  @Override public void initContentView(){
+    deviceInfoRv=findViewById(R.id.deviceInfoRv);
+    final BaseItemAdapter<DeviceInfoItem> adapter=new BaseItemAdapter<>();
+    adapter.setItems(DeviceInfoItem.getAppInfoItems());
+    deviceInfoRv.setAdapter(adapter);
+    deviceInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));
+    deviceInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));
+    getContentView().setOnRefreshListener(deviceInfoRv,new OnRefreshListener(){
+      @Override public void onRefresh(      final BaseContentFloatView floatView){
+        adapter.setItems(DeviceInfoItem.getAppInfoItems());
+        adapter.notifyDataSetChanged();
+        floatView.closeRefresh();
+      }
+    }
+);
+  }
+}","NO, I did not find any bad smell"
+"NO, I did not find any bad smell","/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>
+ */
+public class AppInfoFloatView extends BaseContentFloatView<AppInfoFloatView> {
+  private RecyclerView appInfoRv;
+  @Override public int bindTitle(){
+    return R.string.du_app_info;
+  }
+  @Override public int bindContentLayout(){
+    return R.layout.du_debug_app_info;
+  }
+  @Override public void initContentView(){
+    appInfoRv=findViewById(R.id.appInfoRv);
+    BaseItemAdapter<AppInfoItem> adapter=new BaseItemAdapter<>();
+    adapter.setItems(AppInfoItem.getAppInfoItems());
+    appInfoRv.setAdapter(adapter);
+    appInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));
+    appInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));
+  }
+}",,"/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>
+ */
+public class AppInfoFloatView extends BaseContentFloatView<AppInfoFloatView> {
+  private RecyclerView appInfoRv;
+  @Override public int bindTitle(){
+    return R.string.du_app_info;
+  }
+  @Override public int bindContentLayout(){
+    return R.layout.du_debug_app_info;
+  }
+  @Override public void initContentView(){
+    appInfoRv=findViewById(R.id.appInfoRv);
+    BaseItemAdapter<AppInfoItem> adapter=new BaseItemAdapter<>();
+    adapter.setItems(AppInfoItem.getAppInfoItems());
+    appInfoRv.setAdapter(adapter);
+    appInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));
+    appInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));
+  }
+}",False,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>\n */\npublic class AppInfoFloatView extends BaseContentFloatView<AppInfoFloatView> {\n  private RecyclerView appInfoRv;\n  @Override public int bindTitle(){\n    return R.string.du_app_info;\n  }\n  @Override public int bindContentLayout(){\n    return R.layout.du_debug_app_info;\n  }\n  @Override public void initContentView(){\n    appInfoRv=findViewById(R.id.appInfoRv);\n    BaseItemAdapter<AppInfoItem> adapter=new BaseItemAdapter<>();\n    adapter.setItems(AppInfoItem.getAppInfoItems());\n    appInfoRv.setAdapter(adapter);\n    appInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));\n    appInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>\n */\npublic class AppInfoFloatView extends BaseContentFloatView<AppInfoFloatView> {\n  private RecyclerView appInfoRv;\n  @Override public int bindTitle(){\n    return R.string.du_app_info;\n  }\n  @Override public int bindContentLayout(){\n    return R.layout.du_debug_app_info;\n  }\n  @Override public void initContentView(){\n    appInfoRv=findViewById(R.id.appInfoRv);\n    BaseItemAdapter<AppInfoItem> adapter=new BaseItemAdapter<>();\n    adapter.setItems(AppInfoItem.getAppInfoItems());\n    appInfoRv.setAdapter(adapter);\n    appInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));\n    appInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * <pre> author: blankj blog  : http://blankj.com time  : 2019/09/02 desc  : </pre>
+ */
+public class AppInfoFloatView extends BaseContentFloatView<AppInfoFloatView> {
+  private RecyclerView appInfoRv;
+  @Override public int bindTitle(){
+    return R.string.du_app_info;
+  }
+  @Override public int bindContentLayout(){
+    return R.layout.du_debug_app_info;
+  }
+  @Override public void initContentView(){
+    appInfoRv=findViewById(R.id.appInfoRv);
+    BaseItemAdapter<AppInfoItem> adapter=new BaseItemAdapter<>();
+    adapter.setItems(AppInfoItem.getAppInfoItems());
+    appInfoRv.setAdapter(adapter);
+    appInfoRv.setLayoutManager(new LinearLayoutManager(getContext()));
+    appInfoRv.addItemDecoration(new RecycleViewDivider(getContext(),RecycleViewDivider.VERTICAL,R.drawable.du_shape_divider));
+  }
+}","NO, I did not find any bad smell"
+"NO, I did not find any bad smell","/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2019/07/01 desc  : </pre>
+ */
+public abstract class UtilCodeApi extends ApiUtils.BaseApi {
+  public abstract void startUtilCodeActivity(  Context context);
+  public abstract void testCallback(  Callback callback);
+public interface Callback {
+    void call();
+  }
+}",,"/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2019/07/01 desc  : </pre>
+ */
+public abstract class UtilCodeApi extends ApiUtils.BaseApi {
+  public abstract void startUtilCodeActivity(  Context context);
+  public abstract void testCallback(  Callback callback);
+public interface Callback {
+    void call();
+  }
+}",False,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: Blankj blog  : http://blankj.com time  : 2019/07/01 desc  : </pre>\n */\npublic abstract class UtilCodeApi extends ApiUtils.BaseApi {\n  public abstract void startUtilCodeActivity(  Context context);\n  public abstract void testCallback(  Callback callback);\npublic interface Callback {\n    void call();\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: Blankj blog  : http://blankj.com time  : 2019/07/01 desc  : </pre>\n */\npublic abstract class UtilCodeApi extends ApiUtils.BaseApi {\n  public abstract void startUtilCodeActivity(  Context context);\n  public abstract void testCallback(  Callback callback);\npublic interface Callback {\n    void call();\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2019/07/01 desc  : </pre>
+ */
+public abstract class UtilCodeApi extends ApiUtils.BaseApi {
+  public abstract void startUtilCodeActivity(  Context context);
+  public abstract void testCallback(  Callback callback);
+public interface Callback {
+    void call();
+  }
+}","NO, I did not find any bad smell"
+"NO, I did not find any bad smell","/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2018/04/08 desc  : LunarUtils 单元测试 </pre>
+ */
+public class LunarUtilsTest {
+  @Test public void lunarYear2GanZhi() throws Exception {
+    System.out.println(LunarUtils.lunarYear2GanZhi(2018));
+  }
+  @Test public void lunar2Solar() throws Exception {
+    System.out.println(LunarUtils.lunar2Solar(new LunarUtils.Lunar(2018,2,23,false)));
+  }
+  @Test public void solar2Lunar() throws Exception {
+    System.out.println(LunarUtils.solar2Lunar(new LunarUtils.Solar(2018,4,8)));
+  }
+}",,"/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2018/04/08 desc  : LunarUtils 单元测试 </pre>
+ */
+public class LunarUtilsTest {
+  @Test public void lunarYear2GanZhi() throws Exception {
+    System.out.println(LunarUtils.lunarYear2GanZhi(2018));
+  }
+  @Test public void lunar2Solar() throws Exception {
+    System.out.println(LunarUtils.lunar2Solar(new LunarUtils.Lunar(2018,2,23,false)));
+  }
+  @Test public void solar2Lunar() throws Exception {
+    System.out.println(LunarUtils.solar2Lunar(new LunarUtils.Solar(2018,4,8)));
+  }
+}",False,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: Blankj blog  : http://blankj.com time  : 2018/04/08 desc  : LunarUtils \u5355\u5143\u6d4b\u8bd5 </pre>\n */\npublic class LunarUtilsTest {\n  @Test public void lunarYear2GanZhi() throws Exception {\n    System.out.println(LunarUtils.lunarYear2GanZhi(2018));\n  }\n  @Test public void lunar2Solar() throws Exception {\n    System.out.println(LunarUtils.lunar2Solar(new LunarUtils.Lunar(2018,2,23,false)));\n  }\n  @Test public void solar2Lunar() throws Exception {\n    System.out.println(LunarUtils.solar2Lunar(new LunarUtils.Solar(2018,4,8)));\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: Blankj blog  : http://blankj.com time  : 2018/04/08 desc  : LunarUtils \u5355\u5143\u6d4b\u8bd5 </pre>\n */\npublic class LunarUtilsTest {\n  @Test public void lunarYear2GanZhi() throws Exception {\n    System.out.println(LunarUtils.lunarYear2GanZhi(2018));\n  }\n  @Test public void lunar2Solar() throws Exception {\n    System.out.println(LunarUtils.lunar2Solar(new LunarUtils.Lunar(2018,2,23,false)));\n  }\n  @Test public void solar2Lunar() throws Exception {\n    System.out.println(LunarUtils.solar2Lunar(new LunarUtils.Solar(2018,4,8)));\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2018/04/08 desc  : LunarUtils 单元测试 </pre>
+ */
+public class LunarUtilsTest {
+  @Test public void lunarYear2GanZhi() throws Exception {
+    System.out.println(LunarUtils.lunarYear2GanZhi(2018));
+  }
+  @Test public void lunar2Solar() throws Exception {
+    System.out.println(LunarUtils.lunar2Solar(new LunarUtils.Lunar(2018,2,23,false)));
+  }
+  @Test public void solar2Lunar() throws Exception {
+    System.out.println(LunarUtils.solar2Lunar(new LunarUtils.Solar(2018,4,8)));
+  }
+}","NO, I did not find any bad smell"
+"YES I found bad smells, the bad smells are: 1. Long method, 2. Multifaceted abstraction","/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2019/05/20 desc  : utils about app store </pre>
+ */
+public final class AppStoreUtils {
+  private static final String TAG=""AppStoreUtils"";
+  private static final String GOOGLE_PLAY_APP_STORE_PACKAGE_NAME=""com.android.vending"";
+  /** 
+ * 获取跳转到应用商店的 Intent
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(){
+    return getAppStoreIntent(Utils.getApp().getPackageName(),false);
+  }
+  /** 
+ * 获取跳转到应用商店的 Intent
+ * @param isIncludeGooglePlayStore 是否包括 Google Play 商店
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(  boolean isIncludeGooglePlayStore){
+    return getAppStoreIntent(Utils.getApp().getPackageName(),isIncludeGooglePlayStore);
+  }
+  /** 
+ * 获取跳转到应用商店的 Intent
+ * @param packageName 包名
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(  final String packageName){
+    return getAppStoreIntent(packageName,false);
+  }
+  /** 
+ * 获取跳转到应用商店的 Intent <p>优先跳转到手机自带的应用市场</p>
+ * @param packageName              包名
+ * @param isIncludeGooglePlayStore 是否包括 Google Play 商店
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(  final String packageName,  boolean isIncludeGooglePlayStore){
+    if (RomUtils.isSamsung()) {
+      Intent samsungAppStoreIntent=getSamsungAppStoreIntent(packageName);
+      if (samsungAppStoreIntent != null)       return samsungAppStoreIntent;
+    }
+    if (RomUtils.isLeeco()) {
+      Intent leecoAppStoreIntent=getLeecoAppStoreIntent(packageName);
+      if (leecoAppStoreIntent != null)       return leecoAppStoreIntent;
+    }
+    Uri uri=Uri.parse(""market://details?id="" + packageName);
+    Intent intent=new Intent();
+    intent.setData(uri);
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    List<ResolveInfo> resolveInfos=Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+    if (resolveInfos == null || resolveInfos.size() == 0) {
+      Log.e(TAG,""No app store!"");
+      return null;
+    }
+    Intent googleIntent=null;
+    for (    ResolveInfo resolveInfo : resolveInfos) {
+      String pkgName=resolveInfo.activityInfo.packageName;
+      if (!GOOGLE_PLAY_APP_STORE_PACKAGE_NAME.equals(pkgName)) {
+        if (AppUtils.isAppSystem(pkgName)) {
+          intent.setPackage(pkgName);
+          return intent;
+        }
+      }
+ else {
+        intent.setPackage(GOOGLE_PLAY_APP_STORE_PACKAGE_NAME);
+        googleIntent=intent;
+      }
+    }
+    if (isIncludeGooglePlayStore && googleIntent != null) {
+      return googleIntent;
+    }
+    intent.setPackage(resolveInfos.get(0).activityInfo.packageName);
+    return intent;
+  }
+  private static Intent getSamsungAppStoreIntent(  final String packageName){
+    Intent intent=new Intent();
+    intent.setClassName(""com.sec.android.app.samsungapps"",""com.sec.android.app.samsungapps.Main"");
+    intent.setData(Uri.parse(""http://www.samsungapps.com/appquery/appDetail.as?appId="" + packageName));
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    if (getAvailableIntentSize(intent) > 0) {
+      return intent;
+    }
+    return null;
+  }
+  private static Intent getLeecoAppStoreIntent(  final String packageName){
+    Intent intent=new Intent();
+    intent.setClassName(""com.letv.app.appstore"",""com.letv.app.appstore.appmodule.details.DetailsActivity"");
+    intent.setAction(""com.letv.app.appstore.appdetailactivity"");
+    intent.putExtra(""packageName"",packageName);
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    if (getAvailableIntentSize(intent) > 0) {
+      return intent;
+    }
+    return null;
+  }
+  private static int getAvailableIntentSize(  final Intent intent){
+    return Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY).size();
+  }
+}",,"/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2019/05/20 desc  : utils about app store </pre>
+ */
+public final class AppStoreUtils {
+  private static final String TAG=""AppStoreUtils"";
+  private static final String GOOGLE_PLAY_APP_STORE_PACKAGE_NAME=""com.android.vending"";
+  /** 
+ * 获取跳转到应用商店的 Intent
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(){
+    return getAppStoreIntent(Utils.getApp().getPackageName(),false);
+  }
+  /** 
+ * 获取跳转到应用商店的 Intent
+ * @param isIncludeGooglePlayStore 是否包括 Google Play 商店
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(  boolean isIncludeGooglePlayStore){
+    return getAppStoreIntent(Utils.getApp().getPackageName(),isIncludeGooglePlayStore);
+  }
+  /** 
+ * 获取跳转到应用商店的 Intent
+ * @param packageName 包名
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(  final String packageName){
+    return getAppStoreIntent(packageName,false);
+  }
+  /** 
+ * 获取跳转到应用商店的 Intent <p>优先跳转到手机自带的应用市场</p>
+ * @param packageName              包名
+ * @param isIncludeGooglePlayStore 是否包括 Google Play 商店
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(  final String packageName,  boolean isIncludeGooglePlayStore){
+    if (RomUtils.isSamsung()) {
+      Intent samsungAppStoreIntent=getSamsungAppStoreIntent(packageName);
+      if (samsungAppStoreIntent != null)       return samsungAppStoreIntent;
+    }
+    if (RomUtils.isLeeco()) {
+      Intent leecoAppStoreIntent=getLeecoAppStoreIntent(packageName);
+      if (leecoAppStoreIntent != null)       return leecoAppStoreIntent;
+    }
+    Uri uri=Uri.parse(""market://details?id="" + packageName);
+    Intent intent=new Intent();
+    intent.setData(uri);
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    List<ResolveInfo> resolveInfos=Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+    if (resolveInfos == null || resolveInfos.size() == 0) {
+      Log.e(TAG,""No app store!"");
+      return null;
+    }
+    Intent googleIntent=null;
+    for (    ResolveInfo resolveInfo : resolveInfos) {
+      String pkgName=resolveInfo.activityInfo.packageName;
+      if (!GOOGLE_PLAY_APP_STORE_PACKAGE_NAME.equals(pkgName)) {
+        if (AppUtils.isAppSystem(pkgName)) {
+          intent.setPackage(pkgName);
+          return intent;
+        }
+      }
+ else {
+        intent.setPackage(GOOGLE_PLAY_APP_STORE_PACKAGE_NAME);
+        googleIntent=intent;
+      }
+    }
+    if (isIncludeGooglePlayStore && googleIntent != null) {
+      return googleIntent;
+    }
+    intent.setPackage(resolveInfos.get(0).activityInfo.packageName);
+    return intent;
+  }
+  private static Intent getSamsungAppStoreIntent(  final String packageName){
+    Intent intent=new Intent();
+    intent.setClassName(""com.sec.android.app.samsungapps"",""com.sec.android.app.samsungapps.Main"");
+    intent.setData(Uri.parse(""http://www.samsungapps.com/appquery/appDetail.as?appId="" + packageName));
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    if (getAvailableIntentSize(intent) > 0) {
+      return intent;
+    }
+    return null;
+  }
+  private static Intent getLeecoAppStoreIntent(  final String packageName){
+    Intent intent=new Intent();
+    intent.setClassName(""com.letv.app.appstore"",""com.letv.app.appstore.appmodule.details.DetailsActivity"");
+    intent.setAction(""com.letv.app.appstore.appdetailactivity"");
+    intent.putExtra(""packageName"",packageName);
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    if (getAvailableIntentSize(intent) > 0) {
+      return intent;
+    }
+    return null;
+  }
+  private static int getAvailableIntentSize(  final Intent intent){
+    return Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY).size();
+  }
+}",True,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: Blankj blog  : http://blankj.com time  : 2019/05/20 desc  : utils about app store </pre>\n */\npublic final class AppStoreUtils {\n  private static final String TAG=\""AppStoreUtils\"";\n  private static final String GOOGLE_PLAY_APP_STORE_PACKAGE_NAME=\""com.android.vending\"";\n  /** \n * \u83b7\u53d6\u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n * @return \u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n */\n  public static Intent getAppStoreIntent(){\n    return getAppStoreIntent(Utils.getApp().getPackageName(),false);\n  }\n  /** \n * \u83b7\u53d6\u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n * @param isIncludeGooglePlayStore \u662f\u5426\u5305\u62ec Google Play \u5546\u5e97\n * @return \u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n */\n  public static Intent getAppStoreIntent(  boolean isIncludeGooglePlayStore){\n    return getAppStoreIntent(Utils.getApp().getPackageName(),isIncludeGooglePlayStore);\n  }\n  /** \n * \u83b7\u53d6\u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n * @param packageName \u5305\u540d\n * @return \u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n */\n  public static Intent getAppStoreIntent(  final String packageName){\n    return getAppStoreIntent(packageName,false);\n  }\n  /** \n * \u83b7\u53d6\u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent <p>\u4f18\u5148\u8df3\u8f6c\u5230\u624b\u673a\u81ea\u5e26\u7684\u5e94\u7528\u5e02\u573a</p>\n * @param packageName              \u5305\u540d\n * @param isIncludeGooglePlayStore \u662f\u5426\u5305\u62ec Google Play \u5546\u5e97\n * @return \u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n */\n  public static Intent getAppStoreIntent(  final String packageName,  boolean isIncludeGooglePlayStore){\n    if (RomUtils.isSamsung()) {\n      Intent samsungAppStoreIntent=getSamsungAppStoreIntent(packageName);\n      if (samsungAppStoreIntent != null)       return samsungAppStoreIntent;\n    }\n    if (RomUtils.isLeeco()) {\n      Intent leecoAppStoreIntent=getLeecoAppStoreIntent(packageName);\n      if (leecoAppStoreIntent != null)       return leecoAppStoreIntent;\n    }\n    Uri uri=Uri.parse(\""market://details?id=\"" + packageName);\n    Intent intent=new Intent();\n    intent.setData(uri);\n    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n    List<ResolveInfo> resolveInfos=Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);\n    if (resolveInfos == null || resolveInfos.size() == 0) {\n      Log.e(TAG,\""No app store!\"");\n      return null;\n    }\n    Intent googleIntent=null;\n    for (    ResolveInfo resolveInfo : resolveInfos) {\n      String pkgName=resolveInfo.activityInfo.packageName;\n      if (!GOOGLE_PLAY_APP_STORE_PACKAGE_NAME.equals(pkgName)) {\n        if (AppUtils.isAppSystem(pkgName)) {\n          intent.setPackage(pkgName);\n          return intent;\n        }\n      }\n else {\n        intent.setPackage(GOOGLE_PLAY_APP_STORE_PACKAGE_NAME);\n        googleIntent=intent;\n      }\n    }\n    if (isIncludeGooglePlayStore && googleIntent != null) {\n      return googleIntent;\n    }\n    intent.setPackage(resolveInfos.get(0).activityInfo.packageName);\n    return intent;\n  }\n  private static Intent getSamsungAppStoreIntent(  final String packageName){\n    Intent intent=new Intent();\n    intent.setClassName(\""com.sec.android.app.samsungapps\"",\""com.sec.android.app.samsungapps.Main\"");\n    intent.setData(Uri.parse(\""http://www.samsungapps.com/appquery/appDetail.as?appId=\"" + packageName));\n    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n    if (getAvailableIntentSize(intent) > 0) {\n      return intent;\n    }\n    return null;\n  }\n  private static Intent getLeecoAppStoreIntent(  final String packageName){\n    Intent intent=new Intent();\n    intent.setClassName(\""com.letv.app.appstore\"",\""com.letv.app.appstore.appmodule.details.DetailsActivity\"");\n    intent.setAction(\""com.letv.app.appstore.appdetailactivity\"");\n    intent.putExtra(\""packageName\"",packageName);\n    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n    if (getAvailableIntentSize(intent) > 0) {\n      return intent;\n    }\n    return null;\n  }\n  private static int getAvailableIntentSize(  final Intent intent){\n    return Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY).size();\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: Blankj blog  : http://blankj.com time  : 2019/05/20 desc  : utils about app store </pre>\n */\npublic final class AppStoreUtils {\n  private static final String TAG=\""AppStoreUtils\"";\n  private static final String GOOGLE_PLAY_APP_STORE_PACKAGE_NAME=\""com.android.vending\"";\n  /** \n * \u83b7\u53d6\u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n * @return \u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n */\n  public static Intent getAppStoreIntent(){\n    return getAppStoreIntent(Utils.getApp().getPackageName(),false);\n  }\n  /** \n * \u83b7\u53d6\u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n * @param isIncludeGooglePlayStore \u662f\u5426\u5305\u62ec Google Play \u5546\u5e97\n * @return \u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n */\n  public static Intent getAppStoreIntent(  boolean isIncludeGooglePlayStore){\n    return getAppStoreIntent(Utils.getApp().getPackageName(),isIncludeGooglePlayStore);\n  }\n  /** \n * \u83b7\u53d6\u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n * @param packageName \u5305\u540d\n * @return \u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n */\n  public static Intent getAppStoreIntent(  final String packageName){\n    return getAppStoreIntent(packageName,false);\n  }\n  /** \n * \u83b7\u53d6\u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent <p>\u4f18\u5148\u8df3\u8f6c\u5230\u624b\u673a\u81ea\u5e26\u7684\u5e94\u7528\u5e02\u573a</p>\n * @param packageName              \u5305\u540d\n * @param isIncludeGooglePlayStore \u662f\u5426\u5305\u62ec Google Play \u5546\u5e97\n * @return \u8df3\u8f6c\u5230\u5e94\u7528\u5546\u5e97\u7684 Intent\n */\n  public static Intent getAppStoreIntent(  final String packageName,  boolean isIncludeGooglePlayStore){\n    if (RomUtils.isSamsung()) {\n      Intent samsungAppStoreIntent=getSamsungAppStoreIntent(packageName);\n      if (samsungAppStoreIntent != null)       return samsungAppStoreIntent;\n    }\n    if (RomUtils.isLeeco()) {\n      Intent leecoAppStoreIntent=getLeecoAppStoreIntent(packageName);\n      if (leecoAppStoreIntent != null)       return leecoAppStoreIntent;\n    }\n    Uri uri=Uri.parse(\""market://details?id=\"" + packageName);\n    Intent intent=new Intent();\n    intent.setData(uri);\n    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n    List<ResolveInfo> resolveInfos=Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);\n    if (resolveInfos == null || resolveInfos.size() == 0) {\n      Log.e(TAG,\""No app store!\"");\n      return null;\n    }\n    Intent googleIntent=null;\n    for (    ResolveInfo resolveInfo : resolveInfos) {\n      String pkgName=resolveInfo.activityInfo.packageName;\n      if (!GOOGLE_PLAY_APP_STORE_PACKAGE_NAME.equals(pkgName)) {\n        if (AppUtils.isAppSystem(pkgName)) {\n          intent.setPackage(pkgName);\n          return intent;\n        }\n      }\n else {\n        intent.setPackage(GOOGLE_PLAY_APP_STORE_PACKAGE_NAME);\n        googleIntent=intent;\n      }\n    }\n    if (isIncludeGooglePlayStore && googleIntent != null) {\n      return googleIntent;\n    }\n    intent.setPackage(resolveInfos.get(0).activityInfo.packageName);\n    return intent;\n  }\n  private static Intent getSamsungAppStoreIntent(  final String packageName){\n    Intent intent=new Intent();\n    intent.setClassName(\""com.sec.android.app.samsungapps\"",\""com.sec.android.app.samsungapps.Main\"");\n    intent.setData(Uri.parse(\""http://www.samsungapps.com/appquery/appDetail.as?appId=\"" + packageName));\n    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n    if (getAvailableIntentSize(intent) > 0) {\n      return intent;\n    }\n    return null;\n  }\n  private static Intent getLeecoAppStoreIntent(  final String packageName){\n    Intent intent=new Intent();\n    intent.setClassName(\""com.letv.app.appstore\"",\""com.letv.app.appstore.appmodule.details.DetailsActivity\"");\n    intent.setAction(\""com.letv.app.appstore.appdetailactivity\"");\n    intent.putExtra(\""packageName\"",packageName);\n    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n    if (getAvailableIntentSize(intent) > 0) {\n      return intent;\n    }\n    return null;\n  }\n  private static int getAvailableIntentSize(  final Intent intent){\n    return Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY).size();\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2019/05/20 desc  : utils about app store </pre>
+ */
+public final class AppStoreUtils {
+  private static final String TAG=""AppStoreUtils"";
+  private static final String GOOGLE_PLAY_APP_STORE_PACKAGE_NAME=""com.android.vending"";
+  /** 
+ * 获取跳转到应用商店的 Intent
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(){
+    return getAppStoreIntent(Utils.getApp().getPackageName(),false);
+  }
+  /** 
+ * 获取跳转到应用商店的 Intent
+ * @param isIncludeGooglePlayStore 是否包括 Google Play 商店
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(  boolean isIncludeGooglePlayStore){
+    return getAppStoreIntent(Utils.getApp().getPackageName(),isIncludeGooglePlayStore);
+  }
+  /** 
+ * 获取跳转到应用商店的 Intent
+ * @param packageName 包名
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(  final String packageName){
+    return getAppStoreIntent(packageName,false);
+  }
+  /** 
+ * 获取跳转到应用商店的 Intent <p>优先跳转到手机自带的应用市场</p>
+ * @param packageName              包名
+ * @param isIncludeGooglePlayStore 是否包括 Google Play 商店
+ * @return 跳转到应用商店的 Intent
+ */
+  public static Intent getAppStoreIntent(  final String packageName,  boolean isIncludeGooglePlayStore){
+    if (RomUtils.isSamsung()) {
+      Intent samsungAppStoreIntent=getSamsungAppStoreIntent(packageName);
+      if (samsungAppStoreIntent != null)       return samsungAppStoreIntent;
+    }
+    if (RomUtils.isLeeco()) {
+      Intent leecoAppStoreIntent=getLeecoAppStoreIntent(packageName);
+      if (leecoAppStoreIntent != null)       return leecoAppStoreIntent;
+    }
+    Uri uri=Uri.parse(""market://details?id="" + packageName);
+    Intent intent=new Intent();
+    intent.setData(uri);
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    List<ResolveInfo> resolveInfos=Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+    if (resolveInfos == null || resolveInfos.size() == 0) {
+      Log.e(TAG,""No app store!"");
+      return null;
+    }
+    Intent googleIntent=null;
+    for (    ResolveInfo resolveInfo : resolveInfos) {
+      String pkgName=resolveInfo.activityInfo.packageName;
+      if (!GOOGLE_PLAY_APP_STORE_PACKAGE_NAME.equals(pkgName)) {
+        if (AppUtils.isAppSystem(pkgName)) {
+          intent.setPackage(pkgName);
+          return intent;
+        }
+      }
+ else {
+        intent.setPackage(GOOGLE_PLAY_APP_STORE_PACKAGE_NAME);
+        googleIntent=intent;
+      }
+    }
+    if (isIncludeGooglePlayStore && googleIntent != null) {
+      return googleIntent;
+    }
+    intent.setPackage(resolveInfos.get(0).activityInfo.packageName);
+    return intent;
+  }
+  private static Intent getSamsungAppStoreIntent(  final String packageName){
+    Intent intent=new Intent();
+    intent.setClassName(""com.sec.android.app.samsungapps"",""com.sec.android.app.samsungapps.Main"");
+    intent.setData(Uri.parse(""http://www.samsungapps.com/appquery/appDetail.as?appId="" + packageName));
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    if (getAvailableIntentSize(intent) > 0) {
+      return intent;
+    }
+    return null;
+  }
+  private static Intent getLeecoAppStoreIntent(  final String packageName){
+    Intent intent=new Intent();
+    intent.setClassName(""com.letv.app.appstore"",""com.letv.app.appstore.appmodule.details.DetailsActivity"");
+    intent.setAction(""com.letv.app.appstore.appdetailactivity"");
+    intent.putExtra(""packageName"",packageName);
+    intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+    if (getAvailableIntentSize(intent) > 0) {
+      return intent;
+    }
+    return null;
+  }
+  private static int getAvailableIntentSize(  final Intent intent){
+    return Utils.getApp().getPackageManager().queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY).size();
+  }
+}","YES I found bad smells, the bad smells are: 1. Long method, 2. Multifaceted abstraction"
+"NO, I did not find any bad smell","/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2018/03/22 desc  : TemperatureUtils 单元测试 </pre>
+ */
+@RunWith(JUnit4.class) public class TemperatureUtilsTest {
+  private float delta=1e-15f;
+  @Test public void cToF(){
+    Assert.assertEquals(32f,TemperatureUtils.cToF(0f),delta);
+  }
+  @Test public void cToK(){
+    Assert.assertEquals(273.15f,TemperatureUtils.cToK(0f),delta);
+  }
+  @Test public void fToC(){
+    Assert.assertEquals(-17.777779f,TemperatureUtils.fToC(0f),delta);
+  }
+  @Test public void fToK(){
+    Assert.assertEquals(255.3722222222f,TemperatureUtils.fToK(0f),delta);
+  }
+  @Test public void kToC(){
+    Assert.assertEquals(-273.15f,TemperatureUtils.kToC(0f),delta);
+  }
+  @Test public void kToF(){
+    Assert.assertEquals(-459.67f,TemperatureUtils.kToF(0f),delta);
+  }
+}",,"/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2018/03/22 desc  : TemperatureUtils 单元测试 </pre>
+ */
+@RunWith(JUnit4.class) public class TemperatureUtilsTest {
+  private float delta=1e-15f;
+  @Test public void cToF(){
+    Assert.assertEquals(32f,TemperatureUtils.cToF(0f),delta);
+  }
+  @Test public void cToK(){
+    Assert.assertEquals(273.15f,TemperatureUtils.cToK(0f),delta);
+  }
+  @Test public void fToC(){
+    Assert.assertEquals(-17.777779f,TemperatureUtils.fToC(0f),delta);
+  }
+  @Test public void fToK(){
+    Assert.assertEquals(255.3722222222f,TemperatureUtils.fToK(0f),delta);
+  }
+  @Test public void kToC(){
+    Assert.assertEquals(-273.15f,TemperatureUtils.kToC(0f),delta);
+  }
+  @Test public void kToF(){
+    Assert.assertEquals(-459.67f,TemperatureUtils.kToF(0f),delta);
+  }
+}",False,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: Blankj blog  : http://blankj.com time  : 2018/03/22 desc  : TemperatureUtils \u5355\u5143\u6d4b\u8bd5 </pre>\n */\n@RunWith(JUnit4.class) public class TemperatureUtilsTest {\n  private float delta=1e-15f;\n  @Test public void cToF(){\n    Assert.assertEquals(32f,TemperatureUtils.cToF(0f),delta);\n  }\n  @Test public void cToK(){\n    Assert.assertEquals(273.15f,TemperatureUtils.cToK(0f),delta);\n  }\n  @Test public void fToC(){\n    Assert.assertEquals(-17.777779f,TemperatureUtils.fToC(0f),delta);\n  }\n  @Test public void fToK(){\n    Assert.assertEquals(255.3722222222f,TemperatureUtils.fToK(0f),delta);\n  }\n  @Test public void kToC(){\n    Assert.assertEquals(-273.15f,TemperatureUtils.kToC(0f),delta);\n  }\n  @Test public void kToF(){\n    Assert.assertEquals(-459.67f,TemperatureUtils.kToF(0f),delta);\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * <pre> author: Blankj blog  : http://blankj.com time  : 2018/03/22 desc  : TemperatureUtils \u5355\u5143\u6d4b\u8bd5 </pre>\n */\n@RunWith(JUnit4.class) public class TemperatureUtilsTest {\n  private float delta=1e-15f;\n  @Test public void cToF(){\n    Assert.assertEquals(32f,TemperatureUtils.cToF(0f),delta);\n  }\n  @Test public void cToK(){\n    Assert.assertEquals(273.15f,TemperatureUtils.cToK(0f),delta);\n  }\n  @Test public void fToC(){\n    Assert.assertEquals(-17.777779f,TemperatureUtils.fToC(0f),delta);\n  }\n  @Test public void fToK(){\n    Assert.assertEquals(255.3722222222f,TemperatureUtils.fToK(0f),delta);\n  }\n  @Test public void kToC(){\n    Assert.assertEquals(-273.15f,TemperatureUtils.kToC(0f),delta);\n  }\n  @Test public void kToF(){\n    Assert.assertEquals(-459.67f,TemperatureUtils.kToF(0f),delta);\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * <pre> author: Blankj blog  : http://blankj.com time  : 2018/03/22 desc  : TemperatureUtils 单元测试 </pre>
+ */
+@RunWith(JUnit4.class) public class TemperatureUtilsTest {
+  private float delta=1e-15f;
+  @Test public void cToF(){
+    Assert.assertEquals(32f,TemperatureUtils.cToF(0f),delta);
+  }
+  @Test public void cToK(){
+    Assert.assertEquals(273.15f,TemperatureUtils.cToK(0f),delta);
+  }
+  @Test public void fToC(){
+    Assert.assertEquals(-17.777779f,TemperatureUtils.fToC(0f),delta);
+  }
+  @Test public void fToK(){
+    Assert.assertEquals(255.3722222222f,TemperatureUtils.fToK(0f),delta);
+  }
+  @Test public void kToC(){
+    Assert.assertEquals(-273.15f,TemperatureUtils.kToC(0f),delta);
+  }
+  @Test public void kToF(){
+    Assert.assertEquals(-459.67f,TemperatureUtils.kToF(0f),delta);
+  }
+}","NO, I did not find any bad smell"
+"NO, I did not find any bad smell","public static final class Status {
+  private int level;
+  @BatteryStatus private int status;
+  Status(  int level,  int status){
+    this.level=level;
+    this.status=status;
+  }
+  public int getLevel(){
+    return level;
+  }
+  public void setLevel(  int level){
+    this.level=level;
+  }
+  @BatteryStatus public int getStatus(){
+    return status;
+  }
+  public void setStatus(  int status){
+    this.status=status;
+  }
+  @Override public String toString(){
+    return batteryStatus2String(status) + "": "" + level+ ""%"";
+  }
+  public static String batteryStatus2String(  @BatteryStatus int status){
+    if (status == BatteryStatus.DISCHARGING) {
+      return ""discharging"";
+    }
+    if (status == BatteryStatus.CHARGING) {
+      return ""charging"";
+    }
+    if (status == BatteryStatus.NOT_CHARGING) {
+      return ""not_charging"";
+    }
+    if (status == BatteryStatus.FULL) {
+      return ""full"";
+    }
+    return ""unknown"";
+  }
+}",,"public static final class Status {
+  private int level;
+  @BatteryStatus private int status;
+  Status(  int level,  int status){
+    this.level=level;
+    this.status=status;
+  }
+  public int getLevel(){
+    return level;
+  }
+  public void setLevel(  int level){
+    this.level=level;
+  }
+  @BatteryStatus public int getStatus(){
+    return status;
+  }
+  public void setStatus(  int status){
+    this.status=status;
+  }
+  @Override public String toString(){
+    return batteryStatus2String(status) + "": "" + level+ ""%"";
+  }
+  public static String batteryStatus2String(  @BatteryStatus int status){
+    if (status == BatteryStatus.DISCHARGING) {
+      return ""discharging"";
+    }
+    if (status == BatteryStatus.CHARGING) {
+      return ""charging"";
+    }
+    if (status == BatteryStatus.NOT_CHARGING) {
+      return ""not_charging"";
+    }
+    if (status == BatteryStatus.FULL) {
+      return ""full"";
+    }
+    return ""unknown"";
+  }
+}",False,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""public static final class Status {\n  private int level;\n  @BatteryStatus private int status;\n  Status(  int level,  int status){\n    this.level=level;\n    this.status=status;\n  }\n  public int getLevel(){\n    return level;\n  }\n  public void setLevel(  int level){\n    this.level=level;\n  }\n  @BatteryStatus public int getStatus(){\n    return status;\n  }\n  public void setStatus(  int status){\n    this.status=status;\n  }\n  @Override public String toString(){\n    return batteryStatus2String(status) + \"": \"" + level+ \""%\"";\n  }\n  public static String batteryStatus2String(  @BatteryStatus int status){\n    if (status == BatteryStatus.DISCHARGING) {\n      return \""discharging\"";\n    }\n    if (status == BatteryStatus.CHARGING) {\n      return \""charging\"";\n    }\n    if (status == BatteryStatus.NOT_CHARGING) {\n      return \""not_charging\"";\n    }\n    if (status == BatteryStatus.FULL) {\n      return \""full\"";\n    }\n    return \""unknown\"";\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""public static final class Status {\n  private int level;\n  @BatteryStatus private int status;\n  Status(  int level,  int status){\n    this.level=level;\n    this.status=status;\n  }\n  public int getLevel(){\n    return level;\n  }\n  public void setLevel(  int level){\n    this.level=level;\n  }\n  @BatteryStatus public int getStatus(){\n    return status;\n  }\n  public void setStatus(  int status){\n    this.status=status;\n  }\n  @Override public String toString(){\n    return batteryStatus2String(status) + \"": \"" + level+ \""%\"";\n  }\n  public static String batteryStatus2String(  @BatteryStatus int status){\n    if (status == BatteryStatus.DISCHARGING) {\n      return \""discharging\"";\n    }\n    if (status == BatteryStatus.CHARGING) {\n      return \""charging\"";\n    }\n    if (status == BatteryStatus.NOT_CHARGING) {\n      return \""not_charging\"";\n    }\n    if (status == BatteryStatus.FULL) {\n      return \""full\"";\n    }\n    return \""unknown\"";\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+public static final class Status {
+  private int level;
+  @BatteryStatus private int status;
+  Status(  int level,  int status){
+    this.level=level;
+    this.status=status;
+  }
+  public int getLevel(){
+    return level;
+  }
+  public void setLevel(  int level){
+    this.level=level;
+  }
+  @BatteryStatus public int getStatus(){
+    return status;
+  }
+  public void setStatus(  int status){
+    this.status=status;
+  }
+  @Override public String toString(){
+    return batteryStatus2String(status) + "": "" + level+ ""%"";
+  }
+  public static String batteryStatus2String(  @BatteryStatus int status){
+    if (status == BatteryStatus.DISCHARGING) {
+      return ""discharging"";
+    }
+    if (status == BatteryStatus.CHARGING) {
+      return ""charging"";
+    }
+    if (status == BatteryStatus.NOT_CHARGING) {
+      return ""not_charging"";
+    }
+    if (status == BatteryStatus.FULL) {
+      return ""full"";
+    }
+    return ""unknown"";
+  }
+}","NO, I did not find any bad smell"

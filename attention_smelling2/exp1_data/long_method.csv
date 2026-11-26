@@ -1,0 +1,1112 @@
+method_source,llm_raw_response,llm_user_msg,llm_error,llm_classification,is_long_method,llm_error_type,llm_prompt_messages,llm_payload,llm_full_prompt,raw_llm_response
+"/** 
+ * Return type of network. <p>Must hold  {@code <uses-permission android:name=""android.permission.ACCESS_NETWORK_STATE"" />}</p>
+ * @return type of network<ul> <li> {@link NetworkUtils.NetworkType#NETWORK_ETHERNET} </li><li> {@link NetworkUtils.NetworkType#NETWORK_WIFI    } </li><li> {@link NetworkUtils.NetworkType#NETWORK_4G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_3G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_2G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_UNKNOWN } </li><li> {@link NetworkUtils.NetworkType#NETWORK_NO      } </li></ul>
+ */
+@RequiresPermission(ACCESS_NETWORK_STATE) public static NetworkType getNetworkType(){
+  if (isEthernet()) {
+    return NetworkType.NETWORK_ETHERNET;
+  }
+  NetworkInfo info=getActiveNetworkInfo();
+  if (info != null && info.isAvailable()) {
+    if (info.getType() == ConnectivityManager.TYPE_WIFI) {
+      return NetworkType.NETWORK_WIFI;
+    }
+ else     if (info.getType() == ConnectivityManager.TYPE_MOBILE) {
+switch (info.getSubtype()) {
+case TelephonyManager.NETWORK_TYPE_GSM:
+case TelephonyManager.NETWORK_TYPE_GPRS:
+case TelephonyManager.NETWORK_TYPE_CDMA:
+case TelephonyManager.NETWORK_TYPE_EDGE:
+case TelephonyManager.NETWORK_TYPE_1xRTT:
+case TelephonyManager.NETWORK_TYPE_IDEN:
+        return NetworkType.NETWORK_2G;
+case TelephonyManager.NETWORK_TYPE_TD_SCDMA:
+case TelephonyManager.NETWORK_TYPE_EVDO_A:
+case TelephonyManager.NETWORK_TYPE_UMTS:
+case TelephonyManager.NETWORK_TYPE_EVDO_0:
+case TelephonyManager.NETWORK_TYPE_HSDPA:
+case TelephonyManager.NETWORK_TYPE_HSUPA:
+case TelephonyManager.NETWORK_TYPE_HSPA:
+case TelephonyManager.NETWORK_TYPE_EVDO_B:
+case TelephonyManager.NETWORK_TYPE_EHRPD:
+case TelephonyManager.NETWORK_TYPE_HSPAP:
+      return NetworkType.NETWORK_3G;
+case TelephonyManager.NETWORK_TYPE_IWLAN:
+case TelephonyManager.NETWORK_TYPE_LTE:
+    return NetworkType.NETWORK_4G;
+case TelephonyManager.NETWORK_TYPE_NR:
+  return NetworkType.NETWORK_5G;
+default :
+String subtypeName=info.getSubtypeName();
+if (subtypeName.equalsIgnoreCase(""TD-SCDMA"") || subtypeName.equalsIgnoreCase(""WCDMA"") || subtypeName.equalsIgnoreCase(""CDMA2000"")) {
+return NetworkType.NETWORK_3G;
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+return NetworkType.NETWORK_NO;
+}",YES I found bad smells; the bad smells are: 1. Long Method,"/** 
+ * Return type of network. <p>Must hold  {@code <uses-permission android:name=""android.permission.ACCESS_NETWORK_STATE"" />}</p>
+ * @return type of network<ul> <li> {@link NetworkUtils.NetworkType#NETWORK_ETHERNET} </li><li> {@link NetworkUtils.NetworkType#NETWORK_WIFI    } </li><li> {@link NetworkUtils.NetworkType#NETWORK_4G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_3G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_2G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_UNKNOWN } </li><li> {@link NetworkUtils.NetworkType#NETWORK_NO      } </li></ul>
+ */
+@RequiresPermission(ACCESS_NETWORK_STATE) public static NetworkType getNetworkType(){
+  if (isEthernet()) {
+    return NetworkType.NETWORK_ETHERNET;
+  }
+  NetworkInfo info=getActiveNetworkInfo();
+  if (info != null && info.isAvailable()) {
+    if (info.getType() == ConnectivityManager.TYPE_WIFI) {
+      return NetworkType.NETWORK_WIFI;
+    }
+ else     if (info.getType() == ConnectivityManager.TYPE_MOBILE) {
+switch (info.getSubtype()) {
+case TelephonyManager.NETWORK_TYPE_GSM:
+case TelephonyManager.NETWORK_TYPE_GPRS:
+case TelephonyManager.NETWORK_TYPE_CDMA:
+case TelephonyManager.NETWORK_TYPE_EDGE:
+case TelephonyManager.NETWORK_TYPE_1xRTT:
+case TelephonyManager.NETWORK_TYPE_IDEN:
+        return NetworkType.NETWORK_2G;
+case TelephonyManager.NETWORK_TYPE_TD_SCDMA:
+case TelephonyManager.NETWORK_TYPE_EVDO_A:
+case TelephonyManager.NETWORK_TYPE_UMTS:
+case TelephonyManager.NETWORK_TYPE_EVDO_0:
+case TelephonyManager.NETWORK_TYPE_HSDPA:
+case TelephonyManager.NETWORK_TYPE_HSUPA:
+case TelephonyManager.NETWORK_TYPE_HSPA:
+case TelephonyManager.NETWORK_TYPE_EVDO_B:
+case TelephonyManager.NETWORK_TYPE_EHRPD:
+case TelephonyManager.NETWORK_TYPE_HSPAP:
+      return NetworkType.NETWORK_3G;
+case TelephonyManager.NETWORK_TYPE_IWLAN:
+case TelephonyManager.NETWORK_TYPE_LTE:
+    return NetworkType.NETWORK_4G;
+case TelephonyManager.NETWORK_TYPE_NR:
+  return NetworkType.NETWORK_5G;
+default :
+String subtypeName=info.getSubtypeName();
+if (subtypeName.equalsIgnoreCase(""TD-SCDMA"") || subtypeName.equalsIgnoreCase(""WCDMA"") || subtypeName.equalsIgnoreCase(""CDMA2000"")) {
+return NetworkType.NETWORK_3G;
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+return NetworkType.NETWORK_NO;
+}",,True,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return type of network. <p>Must hold  {@code <uses-permission android:name=\""android.permission.ACCESS_NETWORK_STATE\"" />}</p>\n * @return type of network<ul> <li> {@link NetworkUtils.NetworkType#NETWORK_ETHERNET} </li><li> {@link NetworkUtils.NetworkType#NETWORK_WIFI    } </li><li> {@link NetworkUtils.NetworkType#NETWORK_4G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_3G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_2G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_UNKNOWN } </li><li> {@link NetworkUtils.NetworkType#NETWORK_NO      } </li></ul>\n */\n@RequiresPermission(ACCESS_NETWORK_STATE) public static NetworkType getNetworkType(){\n  if (isEthernet()) {\n    return NetworkType.NETWORK_ETHERNET;\n  }\n  NetworkInfo info=getActiveNetworkInfo();\n  if (info != null && info.isAvailable()) {\n    if (info.getType() == ConnectivityManager.TYPE_WIFI) {\n      return NetworkType.NETWORK_WIFI;\n    }\n else     if (info.getType() == ConnectivityManager.TYPE_MOBILE) {\nswitch (info.getSubtype()) {\ncase TelephonyManager.NETWORK_TYPE_GSM:\ncase TelephonyManager.NETWORK_TYPE_GPRS:\ncase TelephonyManager.NETWORK_TYPE_CDMA:\ncase TelephonyManager.NETWORK_TYPE_EDGE:\ncase TelephonyManager.NETWORK_TYPE_1xRTT:\ncase TelephonyManager.NETWORK_TYPE_IDEN:\n        return NetworkType.NETWORK_2G;\ncase TelephonyManager.NETWORK_TYPE_TD_SCDMA:\ncase TelephonyManager.NETWORK_TYPE_EVDO_A:\ncase TelephonyManager.NETWORK_TYPE_UMTS:\ncase TelephonyManager.NETWORK_TYPE_EVDO_0:\ncase TelephonyManager.NETWORK_TYPE_HSDPA:\ncase TelephonyManager.NETWORK_TYPE_HSUPA:\ncase TelephonyManager.NETWORK_TYPE_HSPA:\ncase TelephonyManager.NETWORK_TYPE_EVDO_B:\ncase TelephonyManager.NETWORK_TYPE_EHRPD:\ncase TelephonyManager.NETWORK_TYPE_HSPAP:\n      return NetworkType.NETWORK_3G;\ncase TelephonyManager.NETWORK_TYPE_IWLAN:\ncase TelephonyManager.NETWORK_TYPE_LTE:\n    return NetworkType.NETWORK_4G;\ncase TelephonyManager.NETWORK_TYPE_NR:\n  return NetworkType.NETWORK_5G;\ndefault :\nString subtypeName=info.getSubtypeName();\nif (subtypeName.equalsIgnoreCase(\""TD-SCDMA\"") || subtypeName.equalsIgnoreCase(\""WCDMA\"") || subtypeName.equalsIgnoreCase(\""CDMA2000\"")) {\nreturn NetworkType.NETWORK_3G;\n}\n else {\nreturn NetworkType.NETWORK_UNKNOWN;\n}\n}\n}\n else {\nreturn NetworkType.NETWORK_UNKNOWN;\n}\n}\nreturn NetworkType.NETWORK_NO;\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return type of network. <p>Must hold  {@code <uses-permission android:name=\""android.permission.ACCESS_NETWORK_STATE\"" />}</p>\n * @return type of network<ul> <li> {@link NetworkUtils.NetworkType#NETWORK_ETHERNET} </li><li> {@link NetworkUtils.NetworkType#NETWORK_WIFI    } </li><li> {@link NetworkUtils.NetworkType#NETWORK_4G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_3G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_2G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_UNKNOWN } </li><li> {@link NetworkUtils.NetworkType#NETWORK_NO      } </li></ul>\n */\n@RequiresPermission(ACCESS_NETWORK_STATE) public static NetworkType getNetworkType(){\n  if (isEthernet()) {\n    return NetworkType.NETWORK_ETHERNET;\n  }\n  NetworkInfo info=getActiveNetworkInfo();\n  if (info != null && info.isAvailable()) {\n    if (info.getType() == ConnectivityManager.TYPE_WIFI) {\n      return NetworkType.NETWORK_WIFI;\n    }\n else     if (info.getType() == ConnectivityManager.TYPE_MOBILE) {\nswitch (info.getSubtype()) {\ncase TelephonyManager.NETWORK_TYPE_GSM:\ncase TelephonyManager.NETWORK_TYPE_GPRS:\ncase TelephonyManager.NETWORK_TYPE_CDMA:\ncase TelephonyManager.NETWORK_TYPE_EDGE:\ncase TelephonyManager.NETWORK_TYPE_1xRTT:\ncase TelephonyManager.NETWORK_TYPE_IDEN:\n        return NetworkType.NETWORK_2G;\ncase TelephonyManager.NETWORK_TYPE_TD_SCDMA:\ncase TelephonyManager.NETWORK_TYPE_EVDO_A:\ncase TelephonyManager.NETWORK_TYPE_UMTS:\ncase TelephonyManager.NETWORK_TYPE_EVDO_0:\ncase TelephonyManager.NETWORK_TYPE_HSDPA:\ncase TelephonyManager.NETWORK_TYPE_HSUPA:\ncase TelephonyManager.NETWORK_TYPE_HSPA:\ncase TelephonyManager.NETWORK_TYPE_EVDO_B:\ncase TelephonyManager.NETWORK_TYPE_EHRPD:\ncase TelephonyManager.NETWORK_TYPE_HSPAP:\n      return NetworkType.NETWORK_3G;\ncase TelephonyManager.NETWORK_TYPE_IWLAN:\ncase TelephonyManager.NETWORK_TYPE_LTE:\n    return NetworkType.NETWORK_4G;\ncase TelephonyManager.NETWORK_TYPE_NR:\n  return NetworkType.NETWORK_5G;\ndefault :\nString subtypeName=info.getSubtypeName();\nif (subtypeName.equalsIgnoreCase(\""TD-SCDMA\"") || subtypeName.equalsIgnoreCase(\""WCDMA\"") || subtypeName.equalsIgnoreCase(\""CDMA2000\"")) {\nreturn NetworkType.NETWORK_3G;\n}\n else {\nreturn NetworkType.NETWORK_UNKNOWN;\n}\n}\n}\n else {\nreturn NetworkType.NETWORK_UNKNOWN;\n}\n}\nreturn NetworkType.NETWORK_NO;\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * Return type of network. <p>Must hold  {@code <uses-permission android:name=""android.permission.ACCESS_NETWORK_STATE"" />}</p>
+ * @return type of network<ul> <li> {@link NetworkUtils.NetworkType#NETWORK_ETHERNET} </li><li> {@link NetworkUtils.NetworkType#NETWORK_WIFI    } </li><li> {@link NetworkUtils.NetworkType#NETWORK_4G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_3G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_2G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_UNKNOWN } </li><li> {@link NetworkUtils.NetworkType#NETWORK_NO      } </li></ul>
+ */
+@RequiresPermission(ACCESS_NETWORK_STATE) public static NetworkType getNetworkType(){
+  if (isEthernet()) {
+    return NetworkType.NETWORK_ETHERNET;
+  }
+  NetworkInfo info=getActiveNetworkInfo();
+  if (info != null && info.isAvailable()) {
+    if (info.getType() == ConnectivityManager.TYPE_WIFI) {
+      return NetworkType.NETWORK_WIFI;
+    }
+ else     if (info.getType() == ConnectivityManager.TYPE_MOBILE) {
+switch (info.getSubtype()) {
+case TelephonyManager.NETWORK_TYPE_GSM:
+case TelephonyManager.NETWORK_TYPE_GPRS:
+case TelephonyManager.NETWORK_TYPE_CDMA:
+case TelephonyManager.NETWORK_TYPE_EDGE:
+case TelephonyManager.NETWORK_TYPE_1xRTT:
+case TelephonyManager.NETWORK_TYPE_IDEN:
+        return NetworkType.NETWORK_2G;
+case TelephonyManager.NETWORK_TYPE_TD_SCDMA:
+case TelephonyManager.NETWORK_TYPE_EVDO_A:
+case TelephonyManager.NETWORK_TYPE_UMTS:
+case TelephonyManager.NETWORK_TYPE_EVDO_0:
+case TelephonyManager.NETWORK_TYPE_HSDPA:
+case TelephonyManager.NETWORK_TYPE_HSUPA:
+case TelephonyManager.NETWORK_TYPE_HSPA:
+case TelephonyManager.NETWORK_TYPE_EVDO_B:
+case TelephonyManager.NETWORK_TYPE_EHRPD:
+case TelephonyManager.NETWORK_TYPE_HSPAP:
+      return NetworkType.NETWORK_3G;
+case TelephonyManager.NETWORK_TYPE_IWLAN:
+case TelephonyManager.NETWORK_TYPE_LTE:
+    return NetworkType.NETWORK_4G;
+case TelephonyManager.NETWORK_TYPE_NR:
+  return NetworkType.NETWORK_5G;
+default :
+String subtypeName=info.getSubtypeName();
+if (subtypeName.equalsIgnoreCase(""TD-SCDMA"") || subtypeName.equalsIgnoreCase(""WCDMA"") || subtypeName.equalsIgnoreCase(""CDMA2000"")) {
+return NetworkType.NETWORK_3G;
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+return NetworkType.NETWORK_NO;
+}",YES I found bad smells; the bad smells are: 1. Long Method
+"/** 
+ * Executes the given closure on each element in the array. <p> If the input array or closure is null, there is no change made.
+ * @param array   The array.
+ * @param closure the closure to perform, may be null
+ */
+public static <E>void forAllDo(@Nullable Object array,@Nullable Closure<E> closure){
+  if (array == null || closure == null)   return;
+  if (array instanceof Object[]) {
+    Object[] objects=(Object[])array;
+    for (int i=0, length=objects.length; i < length; i++) {
+      Object ele=objects[i];
+      closure.execute(i,(E)ele);
+    }
+  }
+ else   if (array instanceof boolean[]) {
+    boolean[] booleans=(boolean[])array;
+    for (int i=0, length=booleans.length; i < length; i++) {
+      boolean ele=booleans[i];
+      closure.execute(i,(E)(ele ? Boolean.TRUE : Boolean.FALSE));
+    }
+  }
+ else   if (array instanceof byte[]) {
+    byte[] bytes=(byte[])array;
+    for (int i=0, length=bytes.length; i < length; i++) {
+      byte ele=bytes[i];
+      closure.execute(i,(E)Byte.valueOf(ele));
+    }
+  }
+ else   if (array instanceof char[]) {
+    char[] chars=(char[])array;
+    for (int i=0, length=chars.length; i < length; i++) {
+      char ele=chars[i];
+      closure.execute(i,(E)Character.valueOf(ele));
+    }
+  }
+ else   if (array instanceof short[]) {
+    short[] shorts=(short[])array;
+    for (int i=0, length=shorts.length; i < length; i++) {
+      short ele=shorts[i];
+      closure.execute(i,(E)Short.valueOf(ele));
+    }
+  }
+ else   if (array instanceof int[]) {
+    int[] ints=(int[])array;
+    for (int i=0, length=ints.length; i < length; i++) {
+      int ele=ints[i];
+      closure.execute(i,(E)Integer.valueOf(ele));
+    }
+  }
+ else   if (array instanceof long[]) {
+    long[] longs=(long[])array;
+    for (int i=0, length=longs.length; i < length; i++) {
+      long ele=longs[i];
+      closure.execute(i,(E)Long.valueOf(ele));
+    }
+  }
+ else   if (array instanceof float[]) {
+    float[] floats=(float[])array;
+    for (int i=0, length=floats.length; i < length; i++) {
+      float ele=floats[i];
+      closure.execute(i,(E)Float.valueOf(ele));
+    }
+  }
+ else   if (array instanceof double[]) {
+    double[] doubles=(double[])array;
+    for (int i=0, length=doubles.length; i < length; i++) {
+      double ele=doubles[i];
+      closure.execute(i,(E)Double.valueOf(ele));
+    }
+  }
+ else {
+    throw new IllegalArgumentException(""Not an array: "" + array.getClass());
+  }
+}","YES I found bad smells, the bad smells are: 1. Long Method, 2. Multifaceted Abstraction","/** 
+ * Executes the given closure on each element in the array. <p> If the input array or closure is null, there is no change made.
+ * @param array   The array.
+ * @param closure the closure to perform, may be null
+ */
+public static <E>void forAllDo(@Nullable Object array,@Nullable Closure<E> closure){
+  if (array == null || closure == null)   return;
+  if (array instanceof Object[]) {
+    Object[] objects=(Object[])array;
+    for (int i=0, length=objects.length; i < length; i++) {
+      Object ele=objects[i];
+      closure.execute(i,(E)ele);
+    }
+  }
+ else   if (array instanceof boolean[]) {
+    boolean[] booleans=(boolean[])array;
+    for (int i=0, length=booleans.length; i < length; i++) {
+      boolean ele=booleans[i];
+      closure.execute(i,(E)(ele ? Boolean.TRUE : Boolean.FALSE));
+    }
+  }
+ else   if (array instanceof byte[]) {
+    byte[] bytes=(byte[])array;
+    for (int i=0, length=bytes.length; i < length; i++) {
+      byte ele=bytes[i];
+      closure.execute(i,(E)Byte.valueOf(ele));
+    }
+  }
+ else   if (array instanceof char[]) {
+    char[] chars=(char[])array;
+    for (int i=0, length=chars.length; i < length; i++) {
+      char ele=chars[i];
+      closure.execute(i,(E)Character.valueOf(ele));
+    }
+  }
+ else   if (array instanceof short[]) {
+    short[] shorts=(short[])array;
+    for (int i=0, length=shorts.length; i < length; i++) {
+      short ele=shorts[i];
+      closure.execute(i,(E)Short.valueOf(ele));
+    }
+  }
+ else   if (array instanceof int[]) {
+    int[] ints=(int[])array;
+    for (int i=0, length=ints.length; i < length; i++) {
+      int ele=ints[i];
+      closure.execute(i,(E)Integer.valueOf(ele));
+    }
+  }
+ else   if (array instanceof long[]) {
+    long[] longs=(long[])array;
+    for (int i=0, length=longs.length; i < length; i++) {
+      long ele=longs[i];
+      closure.execute(i,(E)Long.valueOf(ele));
+    }
+  }
+ else   if (array instanceof float[]) {
+    float[] floats=(float[])array;
+    for (int i=0, length=floats.length; i < length; i++) {
+      float ele=floats[i];
+      closure.execute(i,(E)Float.valueOf(ele));
+    }
+  }
+ else   if (array instanceof double[]) {
+    double[] doubles=(double[])array;
+    for (int i=0, length=doubles.length; i < length; i++) {
+      double ele=doubles[i];
+      closure.execute(i,(E)Double.valueOf(ele));
+    }
+  }
+ else {
+    throw new IllegalArgumentException(""Not an array: "" + array.getClass());
+  }
+}",,True,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Executes the given closure on each element in the array. <p> If the input array or closure is null, there is no change made.\n * @param array   The array.\n * @param closure the closure to perform, may be null\n */\npublic static <E>void forAllDo(@Nullable Object array,@Nullable Closure<E> closure){\n  if (array == null || closure == null)   return;\n  if (array instanceof Object[]) {\n    Object[] objects=(Object[])array;\n    for (int i=0, length=objects.length; i < length; i++) {\n      Object ele=objects[i];\n      closure.execute(i,(E)ele);\n    }\n  }\n else   if (array instanceof boolean[]) {\n    boolean[] booleans=(boolean[])array;\n    for (int i=0, length=booleans.length; i < length; i++) {\n      boolean ele=booleans[i];\n      closure.execute(i,(E)(ele ? Boolean.TRUE : Boolean.FALSE));\n    }\n  }\n else   if (array instanceof byte[]) {\n    byte[] bytes=(byte[])array;\n    for (int i=0, length=bytes.length; i < length; i++) {\n      byte ele=bytes[i];\n      closure.execute(i,(E)Byte.valueOf(ele));\n    }\n  }\n else   if (array instanceof char[]) {\n    char[] chars=(char[])array;\n    for (int i=0, length=chars.length; i < length; i++) {\n      char ele=chars[i];\n      closure.execute(i,(E)Character.valueOf(ele));\n    }\n  }\n else   if (array instanceof short[]) {\n    short[] shorts=(short[])array;\n    for (int i=0, length=shorts.length; i < length; i++) {\n      short ele=shorts[i];\n      closure.execute(i,(E)Short.valueOf(ele));\n    }\n  }\n else   if (array instanceof int[]) {\n    int[] ints=(int[])array;\n    for (int i=0, length=ints.length; i < length; i++) {\n      int ele=ints[i];\n      closure.execute(i,(E)Integer.valueOf(ele));\n    }\n  }\n else   if (array instanceof long[]) {\n    long[] longs=(long[])array;\n    for (int i=0, length=longs.length; i < length; i++) {\n      long ele=longs[i];\n      closure.execute(i,(E)Long.valueOf(ele));\n    }\n  }\n else   if (array instanceof float[]) {\n    float[] floats=(float[])array;\n    for (int i=0, length=floats.length; i < length; i++) {\n      float ele=floats[i];\n      closure.execute(i,(E)Float.valueOf(ele));\n    }\n  }\n else   if (array instanceof double[]) {\n    double[] doubles=(double[])array;\n    for (int i=0, length=doubles.length; i < length; i++) {\n      double ele=doubles[i];\n      closure.execute(i,(E)Double.valueOf(ele));\n    }\n  }\n else {\n    throw new IllegalArgumentException(\""Not an array: \"" + array.getClass());\n  }\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Executes the given closure on each element in the array. <p> If the input array or closure is null, there is no change made.\n * @param array   The array.\n * @param closure the closure to perform, may be null\n */\npublic static <E>void forAllDo(@Nullable Object array,@Nullable Closure<E> closure){\n  if (array == null || closure == null)   return;\n  if (array instanceof Object[]) {\n    Object[] objects=(Object[])array;\n    for (int i=0, length=objects.length; i < length; i++) {\n      Object ele=objects[i];\n      closure.execute(i,(E)ele);\n    }\n  }\n else   if (array instanceof boolean[]) {\n    boolean[] booleans=(boolean[])array;\n    for (int i=0, length=booleans.length; i < length; i++) {\n      boolean ele=booleans[i];\n      closure.execute(i,(E)(ele ? Boolean.TRUE : Boolean.FALSE));\n    }\n  }\n else   if (array instanceof byte[]) {\n    byte[] bytes=(byte[])array;\n    for (int i=0, length=bytes.length; i < length; i++) {\n      byte ele=bytes[i];\n      closure.execute(i,(E)Byte.valueOf(ele));\n    }\n  }\n else   if (array instanceof char[]) {\n    char[] chars=(char[])array;\n    for (int i=0, length=chars.length; i < length; i++) {\n      char ele=chars[i];\n      closure.execute(i,(E)Character.valueOf(ele));\n    }\n  }\n else   if (array instanceof short[]) {\n    short[] shorts=(short[])array;\n    for (int i=0, length=shorts.length; i < length; i++) {\n      short ele=shorts[i];\n      closure.execute(i,(E)Short.valueOf(ele));\n    }\n  }\n else   if (array instanceof int[]) {\n    int[] ints=(int[])array;\n    for (int i=0, length=ints.length; i < length; i++) {\n      int ele=ints[i];\n      closure.execute(i,(E)Integer.valueOf(ele));\n    }\n  }\n else   if (array instanceof long[]) {\n    long[] longs=(long[])array;\n    for (int i=0, length=longs.length; i < length; i++) {\n      long ele=longs[i];\n      closure.execute(i,(E)Long.valueOf(ele));\n    }\n  }\n else   if (array instanceof float[]) {\n    float[] floats=(float[])array;\n    for (int i=0, length=floats.length; i < length; i++) {\n      float ele=floats[i];\n      closure.execute(i,(E)Float.valueOf(ele));\n    }\n  }\n else   if (array instanceof double[]) {\n    double[] doubles=(double[])array;\n    for (int i=0, length=doubles.length; i < length; i++) {\n      double ele=doubles[i];\n      closure.execute(i,(E)Double.valueOf(ele));\n    }\n  }\n else {\n    throw new IllegalArgumentException(\""Not an array: \"" + array.getClass());\n  }\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * Executes the given closure on each element in the array. <p> If the input array or closure is null, there is no change made.
+ * @param array   The array.
+ * @param closure the closure to perform, may be null
+ */
+public static <E>void forAllDo(@Nullable Object array,@Nullable Closure<E> closure){
+  if (array == null || closure == null)   return;
+  if (array instanceof Object[]) {
+    Object[] objects=(Object[])array;
+    for (int i=0, length=objects.length; i < length; i++) {
+      Object ele=objects[i];
+      closure.execute(i,(E)ele);
+    }
+  }
+ else   if (array instanceof boolean[]) {
+    boolean[] booleans=(boolean[])array;
+    for (int i=0, length=booleans.length; i < length; i++) {
+      boolean ele=booleans[i];
+      closure.execute(i,(E)(ele ? Boolean.TRUE : Boolean.FALSE));
+    }
+  }
+ else   if (array instanceof byte[]) {
+    byte[] bytes=(byte[])array;
+    for (int i=0, length=bytes.length; i < length; i++) {
+      byte ele=bytes[i];
+      closure.execute(i,(E)Byte.valueOf(ele));
+    }
+  }
+ else   if (array instanceof char[]) {
+    char[] chars=(char[])array;
+    for (int i=0, length=chars.length; i < length; i++) {
+      char ele=chars[i];
+      closure.execute(i,(E)Character.valueOf(ele));
+    }
+  }
+ else   if (array instanceof short[]) {
+    short[] shorts=(short[])array;
+    for (int i=0, length=shorts.length; i < length; i++) {
+      short ele=shorts[i];
+      closure.execute(i,(E)Short.valueOf(ele));
+    }
+  }
+ else   if (array instanceof int[]) {
+    int[] ints=(int[])array;
+    for (int i=0, length=ints.length; i < length; i++) {
+      int ele=ints[i];
+      closure.execute(i,(E)Integer.valueOf(ele));
+    }
+  }
+ else   if (array instanceof long[]) {
+    long[] longs=(long[])array;
+    for (int i=0, length=longs.length; i < length; i++) {
+      long ele=longs[i];
+      closure.execute(i,(E)Long.valueOf(ele));
+    }
+  }
+ else   if (array instanceof float[]) {
+    float[] floats=(float[])array;
+    for (int i=0, length=floats.length; i < length; i++) {
+      float ele=floats[i];
+      closure.execute(i,(E)Float.valueOf(ele));
+    }
+  }
+ else   if (array instanceof double[]) {
+    double[] doubles=(double[])array;
+    for (int i=0, length=doubles.length; i < length; i++) {
+      double ele=doubles[i];
+      closure.execute(i,(E)Double.valueOf(ele));
+    }
+  }
+ else {
+    throw new IllegalArgumentException(""Not an array: "" + array.getClass());
+  }
+}","YES I found bad smells, the bad smells are: 1. Long Method, 2. Multifaceted Abstraction"
+"/** 
+ * Return the string of array.
+ * @param array The array.
+ * @return the string of array
+ */
+@NonNull public static String toString(@Nullable Object array){
+  if (array == null)   return ""null"";
+  if (array instanceof Object[]) {
+    return Arrays.deepToString((Object[])array);
+  }
+ else   if (array instanceof boolean[]) {
+    return Arrays.toString((boolean[])array);
+  }
+ else   if (array instanceof byte[]) {
+    return Arrays.toString((byte[])array);
+  }
+ else   if (array instanceof char[]) {
+    return Arrays.toString((char[])array);
+  }
+ else   if (array instanceof double[]) {
+    return Arrays.toString((double[])array);
+  }
+ else   if (array instanceof float[]) {
+    return Arrays.toString((float[])array);
+  }
+ else   if (array instanceof int[]) {
+    return Arrays.toString((int[])array);
+  }
+ else   if (array instanceof long[]) {
+    return Arrays.toString((long[])array);
+  }
+ else   if (array instanceof short[]) {
+    return Arrays.toString((short[])array);
+  }
+  throw new IllegalArgumentException(""Array has incompatible type: "" + array.getClass());
+}","YES I found bad smells, the bad smells are: 1. Multifaceted Abstraction","/** 
+ * Return the string of array.
+ * @param array The array.
+ * @return the string of array
+ */
+@NonNull public static String toString(@Nullable Object array){
+  if (array == null)   return ""null"";
+  if (array instanceof Object[]) {
+    return Arrays.deepToString((Object[])array);
+  }
+ else   if (array instanceof boolean[]) {
+    return Arrays.toString((boolean[])array);
+  }
+ else   if (array instanceof byte[]) {
+    return Arrays.toString((byte[])array);
+  }
+ else   if (array instanceof char[]) {
+    return Arrays.toString((char[])array);
+  }
+ else   if (array instanceof double[]) {
+    return Arrays.toString((double[])array);
+  }
+ else   if (array instanceof float[]) {
+    return Arrays.toString((float[])array);
+  }
+ else   if (array instanceof int[]) {
+    return Arrays.toString((int[])array);
+  }
+ else   if (array instanceof long[]) {
+    return Arrays.toString((long[])array);
+  }
+ else   if (array instanceof short[]) {
+    return Arrays.toString((short[])array);
+  }
+  throw new IllegalArgumentException(""Array has incompatible type: "" + array.getClass());
+}",,False,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return the string of array.\n * @param array The array.\n * @return the string of array\n */\n@NonNull public static String toString(@Nullable Object array){\n  if (array == null)   return \""null\"";\n  if (array instanceof Object[]) {\n    return Arrays.deepToString((Object[])array);\n  }\n else   if (array instanceof boolean[]) {\n    return Arrays.toString((boolean[])array);\n  }\n else   if (array instanceof byte[]) {\n    return Arrays.toString((byte[])array);\n  }\n else   if (array instanceof char[]) {\n    return Arrays.toString((char[])array);\n  }\n else   if (array instanceof double[]) {\n    return Arrays.toString((double[])array);\n  }\n else   if (array instanceof float[]) {\n    return Arrays.toString((float[])array);\n  }\n else   if (array instanceof int[]) {\n    return Arrays.toString((int[])array);\n  }\n else   if (array instanceof long[]) {\n    return Arrays.toString((long[])array);\n  }\n else   if (array instanceof short[]) {\n    return Arrays.toString((short[])array);\n  }\n  throw new IllegalArgumentException(\""Array has incompatible type: \"" + array.getClass());\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return the string of array.\n * @param array The array.\n * @return the string of array\n */\n@NonNull public static String toString(@Nullable Object array){\n  if (array == null)   return \""null\"";\n  if (array instanceof Object[]) {\n    return Arrays.deepToString((Object[])array);\n  }\n else   if (array instanceof boolean[]) {\n    return Arrays.toString((boolean[])array);\n  }\n else   if (array instanceof byte[]) {\n    return Arrays.toString((byte[])array);\n  }\n else   if (array instanceof char[]) {\n    return Arrays.toString((char[])array);\n  }\n else   if (array instanceof double[]) {\n    return Arrays.toString((double[])array);\n  }\n else   if (array instanceof float[]) {\n    return Arrays.toString((float[])array);\n  }\n else   if (array instanceof int[]) {\n    return Arrays.toString((int[])array);\n  }\n else   if (array instanceof long[]) {\n    return Arrays.toString((long[])array);\n  }\n else   if (array instanceof short[]) {\n    return Arrays.toString((short[])array);\n  }\n  throw new IllegalArgumentException(\""Array has incompatible type: \"" + array.getClass());\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * Return the string of array.
+ * @param array The array.
+ * @return the string of array
+ */
+@NonNull public static String toString(@Nullable Object array){
+  if (array == null)   return ""null"";
+  if (array instanceof Object[]) {
+    return Arrays.deepToString((Object[])array);
+  }
+ else   if (array instanceof boolean[]) {
+    return Arrays.toString((boolean[])array);
+  }
+ else   if (array instanceof byte[]) {
+    return Arrays.toString((byte[])array);
+  }
+ else   if (array instanceof char[]) {
+    return Arrays.toString((char[])array);
+  }
+ else   if (array instanceof double[]) {
+    return Arrays.toString((double[])array);
+  }
+ else   if (array instanceof float[]) {
+    return Arrays.toString((float[])array);
+  }
+ else   if (array instanceof int[]) {
+    return Arrays.toString((int[])array);
+  }
+ else   if (array instanceof long[]) {
+    return Arrays.toString((long[])array);
+  }
+ else   if (array instanceof short[]) {
+    return Arrays.toString((short[])array);
+  }
+  throw new IllegalArgumentException(""Array has incompatible type: "" + array.getClass());
+}","YES I found bad smells, the bad smells are: 1. Multifaceted Abstraction"
+"/** 
+ * Return the foreground process name. <p>Target APIs greater than 21 must hold {@code <uses-permission android:name=""android.permission.PACKAGE_USAGE_STATS"" />}</p>
+ * @return the foreground process name
+ */
+public static String getForegroundProcessName(){
+  ActivityManager am=(ActivityManager)Utils.getApp().getSystemService(Context.ACTIVITY_SERVICE);
+  List<ActivityManager.RunningAppProcessInfo> pInfo=am.getRunningAppProcesses();
+  if (pInfo != null && pInfo.size() > 0) {
+    for (    ActivityManager.RunningAppProcessInfo aInfo : pInfo) {
+      if (aInfo.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+        return aInfo.processName;
+      }
+    }
+  }
+  if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {
+    PackageManager pm=Utils.getApp().getPackageManager();
+    Intent intent=new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+    List<ResolveInfo> list=pm.queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+    Log.i(""ProcessUtils"",list.toString());
+    if (list.size() <= 0) {
+      Log.i(""ProcessUtils"",""getForegroundProcessName: noun of access to usage information."");
+      return """";
+    }
+    try {
+      ApplicationInfo info=pm.getApplicationInfo(Utils.getApp().getPackageName(),0);
+      AppOpsManager aom=(AppOpsManager)Utils.getApp().getSystemService(Context.APP_OPS_SERVICE);
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Utils.getApp().startActivity(intent);
+      }
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        Log.i(""ProcessUtils"",""getForegroundProcessName: refuse to device usage stats."");
+        return """";
+      }
+      UsageStatsManager usageStatsManager=(UsageStatsManager)Utils.getApp().getSystemService(Context.USAGE_STATS_SERVICE);
+      List<UsageStats> usageStatsList=null;
+      if (usageStatsManager != null) {
+        long endTime=System.currentTimeMillis();
+        long beginTime=endTime - 86400000 * 7;
+        usageStatsList=usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_BEST,beginTime,endTime);
+      }
+      if (usageStatsList == null || usageStatsList.isEmpty())       return """";
+      UsageStats recentStats=null;
+      for (      UsageStats usageStats : usageStatsList) {
+        if (recentStats == null || usageStats.getLastTimeUsed() > recentStats.getLastTimeUsed()) {
+          recentStats=usageStats;
+        }
+      }
+      return recentStats == null ? null : recentStats.getPackageName();
+    }
+ catch (    PackageManager.NameNotFoundException e) {
+      e.printStackTrace();
+    }
+  }
+  return """";
+}","YES I found bad smells, the bad smells are: 1. Long Method","/** 
+ * Return the foreground process name. <p>Target APIs greater than 21 must hold {@code <uses-permission android:name=""android.permission.PACKAGE_USAGE_STATS"" />}</p>
+ * @return the foreground process name
+ */
+public static String getForegroundProcessName(){
+  ActivityManager am=(ActivityManager)Utils.getApp().getSystemService(Context.ACTIVITY_SERVICE);
+  List<ActivityManager.RunningAppProcessInfo> pInfo=am.getRunningAppProcesses();
+  if (pInfo != null && pInfo.size() > 0) {
+    for (    ActivityManager.RunningAppProcessInfo aInfo : pInfo) {
+      if (aInfo.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+        return aInfo.processName;
+      }
+    }
+  }
+  if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {
+    PackageManager pm=Utils.getApp().getPackageManager();
+    Intent intent=new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+    List<ResolveInfo> list=pm.queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+    Log.i(""ProcessUtils"",list.toString());
+    if (list.size() <= 0) {
+      Log.i(""ProcessUtils"",""getForegroundProcessName: noun of access to usage information."");
+      return """";
+    }
+    try {
+      ApplicationInfo info=pm.getApplicationInfo(Utils.getApp().getPackageName(),0);
+      AppOpsManager aom=(AppOpsManager)Utils.getApp().getSystemService(Context.APP_OPS_SERVICE);
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Utils.getApp().startActivity(intent);
+      }
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        Log.i(""ProcessUtils"",""getForegroundProcessName: refuse to device usage stats."");
+        return """";
+      }
+      UsageStatsManager usageStatsManager=(UsageStatsManager)Utils.getApp().getSystemService(Context.USAGE_STATS_SERVICE);
+      List<UsageStats> usageStatsList=null;
+      if (usageStatsManager != null) {
+        long endTime=System.currentTimeMillis();
+        long beginTime=endTime - 86400000 * 7;
+        usageStatsList=usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_BEST,beginTime,endTime);
+      }
+      if (usageStatsList == null || usageStatsList.isEmpty())       return """";
+      UsageStats recentStats=null;
+      for (      UsageStats usageStats : usageStatsList) {
+        if (recentStats == null || usageStats.getLastTimeUsed() > recentStats.getLastTimeUsed()) {
+          recentStats=usageStats;
+        }
+      }
+      return recentStats == null ? null : recentStats.getPackageName();
+    }
+ catch (    PackageManager.NameNotFoundException e) {
+      e.printStackTrace();
+    }
+  }
+  return """";
+}",,True,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return the foreground process name. <p>Target APIs greater than 21 must hold {@code <uses-permission android:name=\""android.permission.PACKAGE_USAGE_STATS\"" />}</p>\n * @return the foreground process name\n */\npublic static String getForegroundProcessName(){\n  ActivityManager am=(ActivityManager)Utils.getApp().getSystemService(Context.ACTIVITY_SERVICE);\n  List<ActivityManager.RunningAppProcessInfo> pInfo=am.getRunningAppProcesses();\n  if (pInfo != null && pInfo.size() > 0) {\n    for (    ActivityManager.RunningAppProcessInfo aInfo : pInfo) {\n      if (aInfo.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {\n        return aInfo.processName;\n      }\n    }\n  }\n  if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {\n    PackageManager pm=Utils.getApp().getPackageManager();\n    Intent intent=new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);\n    List<ResolveInfo> list=pm.queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);\n    Log.i(\""ProcessUtils\"",list.toString());\n    if (list.size() <= 0) {\n      Log.i(\""ProcessUtils\"",\""getForegroundProcessName: noun of access to usage information.\"");\n      return \""\"";\n    }\n    try {\n      ApplicationInfo info=pm.getApplicationInfo(Utils.getApp().getPackageName(),0);\n      AppOpsManager aom=(AppOpsManager)Utils.getApp().getSystemService(Context.APP_OPS_SERVICE);\n      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {\n        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n        Utils.getApp().startActivity(intent);\n      }\n      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {\n        Log.i(\""ProcessUtils\"",\""getForegroundProcessName: refuse to device usage stats.\"");\n        return \""\"";\n      }\n      UsageStatsManager usageStatsManager=(UsageStatsManager)Utils.getApp().getSystemService(Context.USAGE_STATS_SERVICE);\n      List<UsageStats> usageStatsList=null;\n      if (usageStatsManager != null) {\n        long endTime=System.currentTimeMillis();\n        long beginTime=endTime - 86400000 * 7;\n        usageStatsList=usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_BEST,beginTime,endTime);\n      }\n      if (usageStatsList == null || usageStatsList.isEmpty())       return \""\"";\n      UsageStats recentStats=null;\n      for (      UsageStats usageStats : usageStatsList) {\n        if (recentStats == null || usageStats.getLastTimeUsed() > recentStats.getLastTimeUsed()) {\n          recentStats=usageStats;\n        }\n      }\n      return recentStats == null ? null : recentStats.getPackageName();\n    }\n catch (    PackageManager.NameNotFoundException e) {\n      e.printStackTrace();\n    }\n  }\n  return \""\"";\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return the foreground process name. <p>Target APIs greater than 21 must hold {@code <uses-permission android:name=\""android.permission.PACKAGE_USAGE_STATS\"" />}</p>\n * @return the foreground process name\n */\npublic static String getForegroundProcessName(){\n  ActivityManager am=(ActivityManager)Utils.getApp().getSystemService(Context.ACTIVITY_SERVICE);\n  List<ActivityManager.RunningAppProcessInfo> pInfo=am.getRunningAppProcesses();\n  if (pInfo != null && pInfo.size() > 0) {\n    for (    ActivityManager.RunningAppProcessInfo aInfo : pInfo) {\n      if (aInfo.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {\n        return aInfo.processName;\n      }\n    }\n  }\n  if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {\n    PackageManager pm=Utils.getApp().getPackageManager();\n    Intent intent=new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);\n    List<ResolveInfo> list=pm.queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);\n    Log.i(\""ProcessUtils\"",list.toString());\n    if (list.size() <= 0) {\n      Log.i(\""ProcessUtils\"",\""getForegroundProcessName: noun of access to usage information.\"");\n      return \""\"";\n    }\n    try {\n      ApplicationInfo info=pm.getApplicationInfo(Utils.getApp().getPackageName(),0);\n      AppOpsManager aom=(AppOpsManager)Utils.getApp().getSystemService(Context.APP_OPS_SERVICE);\n      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {\n        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);\n        Utils.getApp().startActivity(intent);\n      }\n      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {\n        Log.i(\""ProcessUtils\"",\""getForegroundProcessName: refuse to device usage stats.\"");\n        return \""\"";\n      }\n      UsageStatsManager usageStatsManager=(UsageStatsManager)Utils.getApp().getSystemService(Context.USAGE_STATS_SERVICE);\n      List<UsageStats> usageStatsList=null;\n      if (usageStatsManager != null) {\n        long endTime=System.currentTimeMillis();\n        long beginTime=endTime - 86400000 * 7;\n        usageStatsList=usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_BEST,beginTime,endTime);\n      }\n      if (usageStatsList == null || usageStatsList.isEmpty())       return \""\"";\n      UsageStats recentStats=null;\n      for (      UsageStats usageStats : usageStatsList) {\n        if (recentStats == null || usageStats.getLastTimeUsed() > recentStats.getLastTimeUsed()) {\n          recentStats=usageStats;\n        }\n      }\n      return recentStats == null ? null : recentStats.getPackageName();\n    }\n catch (    PackageManager.NameNotFoundException e) {\n      e.printStackTrace();\n    }\n  }\n  return \""\"";\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * Return the foreground process name. <p>Target APIs greater than 21 must hold {@code <uses-permission android:name=""android.permission.PACKAGE_USAGE_STATS"" />}</p>
+ * @return the foreground process name
+ */
+public static String getForegroundProcessName(){
+  ActivityManager am=(ActivityManager)Utils.getApp().getSystemService(Context.ACTIVITY_SERVICE);
+  List<ActivityManager.RunningAppProcessInfo> pInfo=am.getRunningAppProcesses();
+  if (pInfo != null && pInfo.size() > 0) {
+    for (    ActivityManager.RunningAppProcessInfo aInfo : pInfo) {
+      if (aInfo.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+        return aInfo.processName;
+      }
+    }
+  }
+  if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {
+    PackageManager pm=Utils.getApp().getPackageManager();
+    Intent intent=new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+    List<ResolveInfo> list=pm.queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+    Log.i(""ProcessUtils"",list.toString());
+    if (list.size() <= 0) {
+      Log.i(""ProcessUtils"",""getForegroundProcessName: noun of access to usage information."");
+      return """";
+    }
+    try {
+      ApplicationInfo info=pm.getApplicationInfo(Utils.getApp().getPackageName(),0);
+      AppOpsManager aom=(AppOpsManager)Utils.getApp().getSystemService(Context.APP_OPS_SERVICE);
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Utils.getApp().startActivity(intent);
+      }
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        Log.i(""ProcessUtils"",""getForegroundProcessName: refuse to device usage stats."");
+        return """";
+      }
+      UsageStatsManager usageStatsManager=(UsageStatsManager)Utils.getApp().getSystemService(Context.USAGE_STATS_SERVICE);
+      List<UsageStats> usageStatsList=null;
+      if (usageStatsManager != null) {
+        long endTime=System.currentTimeMillis();
+        long beginTime=endTime - 86400000 * 7;
+        usageStatsList=usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_BEST,beginTime,endTime);
+      }
+      if (usageStatsList == null || usageStatsList.isEmpty())       return """";
+      UsageStats recentStats=null;
+      for (      UsageStats usageStats : usageStatsList) {
+        if (recentStats == null || usageStats.getLastTimeUsed() > recentStats.getLastTimeUsed()) {
+          recentStats=usageStats;
+        }
+      }
+      return recentStats == null ? null : recentStats.getPackageName();
+    }
+ catch (    PackageManager.NameNotFoundException e) {
+      e.printStackTrace();
+    }
+  }
+  return """";
+}","YES I found bad smells, the bad smells are: 1. Long Method"
+"/** 
+ * Return whether object is empty.
+ * @param obj The object.
+ * @return {@code true}: yes<br> {@code false}: no
+ */
+public static boolean isEmpty(final Object obj){
+  if (obj == null) {
+    return true;
+  }
+  if (obj.getClass().isArray() && Array.getLength(obj) == 0) {
+    return true;
+  }
+  if (obj instanceof CharSequence && obj.toString().length() == 0) {
+    return true;
+  }
+  if (obj instanceof Collection && ((Collection)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof Map && ((Map)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SimpleArrayMap && ((SimpleArrayMap)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SparseArray && ((SparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseBooleanArray && ((SparseBooleanArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseIntArray && ((SparseIntArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+    if (obj instanceof SparseLongArray && ((SparseLongArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  if (obj instanceof LongSparseArray && ((LongSparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+    if (obj instanceof android.util.LongSparseArray && ((android.util.LongSparseArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+public static boolean isEmpty(final CharSequence obj){
+  return obj == null || obj.toString().length() == 0;
+}
+public static boolean isEmpty(final Collection obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final Map obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SimpleArrayMap obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseBooleanArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseIntArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN_MR2) public static boolean isEmpty(final SparseLongArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN) public static boolean isEmpty(final android.util.LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}","YES I found bad smells; the bad smells are: 1. Long Method, 2. Multifaceted Abstraction","/** 
+ * Return whether object is empty.
+ * @param obj The object.
+ * @return {@code true}: yes<br> {@code false}: no
+ */
+public static boolean isEmpty(final Object obj){
+  if (obj == null) {
+    return true;
+  }
+  if (obj.getClass().isArray() && Array.getLength(obj) == 0) {
+    return true;
+  }
+  if (obj instanceof CharSequence && obj.toString().length() == 0) {
+    return true;
+  }
+  if (obj instanceof Collection && ((Collection)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof Map && ((Map)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SimpleArrayMap && ((SimpleArrayMap)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SparseArray && ((SparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseBooleanArray && ((SparseBooleanArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseIntArray && ((SparseIntArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+    if (obj instanceof SparseLongArray && ((SparseLongArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  if (obj instanceof LongSparseArray && ((LongSparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+    if (obj instanceof android.util.LongSparseArray && ((android.util.LongSparseArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+public static boolean isEmpty(final CharSequence obj){
+  return obj == null || obj.toString().length() == 0;
+}
+public static boolean isEmpty(final Collection obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final Map obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SimpleArrayMap obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseBooleanArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseIntArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN_MR2) public static boolean isEmpty(final SparseLongArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN) public static boolean isEmpty(final android.util.LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}",,True,True,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return whether object is empty.\n * @param obj The object.\n * @return {@code true}: yes<br> {@code false}: no\n */\npublic static boolean isEmpty(final Object obj){\n  if (obj == null) {\n    return true;\n  }\n  if (obj.getClass().isArray() && Array.getLength(obj) == 0) {\n    return true;\n  }\n  if (obj instanceof CharSequence && obj.toString().length() == 0) {\n    return true;\n  }\n  if (obj instanceof Collection && ((Collection)obj).isEmpty()) {\n    return true;\n  }\n  if (obj instanceof Map && ((Map)obj).isEmpty()) {\n    return true;\n  }\n  if (obj instanceof SimpleArrayMap && ((SimpleArrayMap)obj).isEmpty()) {\n    return true;\n  }\n  if (obj instanceof SparseArray && ((SparseArray)obj).size() == 0) {\n    return true;\n  }\n  if (obj instanceof SparseBooleanArray && ((SparseBooleanArray)obj).size() == 0) {\n    return true;\n  }\n  if (obj instanceof SparseIntArray && ((SparseIntArray)obj).size() == 0) {\n    return true;\n  }\n  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {\n    if (obj instanceof SparseLongArray && ((SparseLongArray)obj).size() == 0) {\n      return true;\n    }\n  }\n  if (obj instanceof LongSparseArray && ((LongSparseArray)obj).size() == 0) {\n    return true;\n  }\n  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n    if (obj instanceof android.util.LongSparseArray && ((android.util.LongSparseArray)obj).size() == 0) {\n      return true;\n    }\n  }\n  return false;\n}\npublic static boolean isEmpty(final CharSequence obj){\n  return obj == null || obj.toString().length() == 0;\n}\npublic static boolean isEmpty(final Collection obj){\n  return obj == null || obj.isEmpty();\n}\npublic static boolean isEmpty(final Map obj){\n  return obj == null || obj.isEmpty();\n}\npublic static boolean isEmpty(final SimpleArrayMap obj){\n  return obj == null || obj.isEmpty();\n}\npublic static boolean isEmpty(final SparseArray obj){\n  return obj == null || obj.size() == 0;\n}\npublic static boolean isEmpty(final SparseBooleanArray obj){\n  return obj == null || obj.size() == 0;\n}\npublic static boolean isEmpty(final SparseIntArray obj){\n  return obj == null || obj.size() == 0;\n}\npublic static boolean isEmpty(final LongSparseArray obj){\n  return obj == null || obj.size() == 0;\n}\n@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN_MR2) public static boolean isEmpty(final SparseLongArray obj){\n  return obj == null || obj.size() == 0;\n}\n@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN) public static boolean isEmpty(final android.util.LongSparseArray obj){\n  return obj == null || obj.size() == 0;\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return whether object is empty.\n * @param obj The object.\n * @return {@code true}: yes<br> {@code false}: no\n */\npublic static boolean isEmpty(final Object obj){\n  if (obj == null) {\n    return true;\n  }\n  if (obj.getClass().isArray() && Array.getLength(obj) == 0) {\n    return true;\n  }\n  if (obj instanceof CharSequence && obj.toString().length() == 0) {\n    return true;\n  }\n  if (obj instanceof Collection && ((Collection)obj).isEmpty()) {\n    return true;\n  }\n  if (obj instanceof Map && ((Map)obj).isEmpty()) {\n    return true;\n  }\n  if (obj instanceof SimpleArrayMap && ((SimpleArrayMap)obj).isEmpty()) {\n    return true;\n  }\n  if (obj instanceof SparseArray && ((SparseArray)obj).size() == 0) {\n    return true;\n  }\n  if (obj instanceof SparseBooleanArray && ((SparseBooleanArray)obj).size() == 0) {\n    return true;\n  }\n  if (obj instanceof SparseIntArray && ((SparseIntArray)obj).size() == 0) {\n    return true;\n  }\n  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {\n    if (obj instanceof SparseLongArray && ((SparseLongArray)obj).size() == 0) {\n      return true;\n    }\n  }\n  if (obj instanceof LongSparseArray && ((LongSparseArray)obj).size() == 0) {\n    return true;\n  }\n  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {\n    if (obj instanceof android.util.LongSparseArray && ((android.util.LongSparseArray)obj).size() == 0) {\n      return true;\n    }\n  }\n  return false;\n}\npublic static boolean isEmpty(final CharSequence obj){\n  return obj == null || obj.toString().length() == 0;\n}\npublic static boolean isEmpty(final Collection obj){\n  return obj == null || obj.isEmpty();\n}\npublic static boolean isEmpty(final Map obj){\n  return obj == null || obj.isEmpty();\n}\npublic static boolean isEmpty(final SimpleArrayMap obj){\n  return obj == null || obj.isEmpty();\n}\npublic static boolean isEmpty(final SparseArray obj){\n  return obj == null || obj.size() == 0;\n}\npublic static boolean isEmpty(final SparseBooleanArray obj){\n  return obj == null || obj.size() == 0;\n}\npublic static boolean isEmpty(final SparseIntArray obj){\n  return obj == null || obj.size() == 0;\n}\npublic static boolean isEmpty(final LongSparseArray obj){\n  return obj == null || obj.size() == 0;\n}\n@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN_MR2) public static boolean isEmpty(final SparseLongArray obj){\n  return obj == null || obj.size() == 0;\n}\n@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN) public static boolean isEmpty(final android.util.LongSparseArray obj){\n  return obj == null || obj.size() == 0;\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * Return whether object is empty.
+ * @param obj The object.
+ * @return {@code true}: yes<br> {@code false}: no
+ */
+public static boolean isEmpty(final Object obj){
+  if (obj == null) {
+    return true;
+  }
+  if (obj.getClass().isArray() && Array.getLength(obj) == 0) {
+    return true;
+  }
+  if (obj instanceof CharSequence && obj.toString().length() == 0) {
+    return true;
+  }
+  if (obj instanceof Collection && ((Collection)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof Map && ((Map)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SimpleArrayMap && ((SimpleArrayMap)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SparseArray && ((SparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseBooleanArray && ((SparseBooleanArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseIntArray && ((SparseIntArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+    if (obj instanceof SparseLongArray && ((SparseLongArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  if (obj instanceof LongSparseArray && ((LongSparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+    if (obj instanceof android.util.LongSparseArray && ((android.util.LongSparseArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+public static boolean isEmpty(final CharSequence obj){
+  return obj == null || obj.toString().length() == 0;
+}
+public static boolean isEmpty(final Collection obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final Map obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SimpleArrayMap obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseBooleanArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseIntArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN_MR2) public static boolean isEmpty(final SparseLongArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN) public static boolean isEmpty(final android.util.LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}","YES I found bad smells; the bad smells are: 1. Long Method, 2. Multifaceted Abstraction"
+"public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}","NO, I did not find any bad smell","public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}",,False,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""public String getClassName(){\n  return className;\n}\npublic String getClassName(){\n  return className;\n}\npublic String getClassName(){\n  return className;\n}\npublic String getClassName(){\n  return className;\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""public String getClassName(){\n  return className;\n}\npublic String getClassName(){\n  return className;\n}\npublic String getClassName(){\n  return className;\n}\npublic String getClassName(){\n  return className;\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}","NO, I did not find any bad smell"
+"/** 
+ * It'll be injected the bus who have  {@link Bus} annotationby function of  {@link BusUtils#registerBus} when execute transform task.
+ */
+private void init(){
+}","NO, I did not find any bad smell","/** 
+ * It'll be injected the bus who have  {@link Bus} annotationby function of  {@link BusUtils#registerBus} when execute transform task.
+ */
+private void init(){
+}",,False,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * It'll be injected the bus who have  {@link Bus} annotationby function of  {@link BusUtils#registerBus} when execute transform task.\n */\nprivate void init(){\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * It'll be injected the bus who have  {@link Bus} annotationby function of  {@link BusUtils#registerBus} when execute transform task.\n */\nprivate void init(){\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * It'll be injected the bus who have  {@link Bus} annotationby function of  {@link BusUtils#registerBus} when execute transform task.
+ */
+private void init(){
+}","NO, I did not find any bad smell"
+"/** 
+ * Sets the notification light color for notifications posted to this channel, if lights are {@link NotificationChannel#enableLights(boolean) enabled} on this channel and the device supports that feature.<p> Only modifiable before the channel is submitted to {@link NotificationManager#createNotificationChannel(NotificationChannel)}.
+ */
+public ChannelConfig setLightColor(int argb){
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    mNotificationChannel.setLightColor(argb);
+  }
+  return this;
+}","NO, I did not find any bad smell","/** 
+ * Sets the notification light color for notifications posted to this channel, if lights are {@link NotificationChannel#enableLights(boolean) enabled} on this channel and the device supports that feature.<p> Only modifiable before the channel is submitted to {@link NotificationManager#createNotificationChannel(NotificationChannel)}.
+ */
+public ChannelConfig setLightColor(int argb){
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    mNotificationChannel.setLightColor(argb);
+  }
+  return this;
+}",,False,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Sets the notification light color for notifications posted to this channel, if lights are {@link NotificationChannel#enableLights(boolean) enabled} on this channel and the device supports that feature.<p> Only modifiable before the channel is submitted to {@link NotificationManager#createNotificationChannel(NotificationChannel)}.\n */\npublic ChannelConfig setLightColor(int argb){\n  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {\n    mNotificationChannel.setLightColor(argb);\n  }\n  return this;\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Sets the notification light color for notifications posted to this channel, if lights are {@link NotificationChannel#enableLights(boolean) enabled} on this channel and the device supports that feature.<p> Only modifiable before the channel is submitted to {@link NotificationManager#createNotificationChannel(NotificationChannel)}.\n */\npublic ChannelConfig setLightColor(int argb){\n  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {\n    mNotificationChannel.setLightColor(argb);\n  }\n  return this;\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * Sets the notification light color for notifications posted to this channel, if lights are {@link NotificationChannel#enableLights(boolean) enabled} on this channel and the device supports that feature.<p> Only modifiable before the channel is submitted to {@link NotificationManager#createNotificationChannel(NotificationChannel)}.
+ */
+public ChannelConfig setLightColor(int argb){
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    mNotificationChannel.setLightColor(argb);
+  }
+  return this;
+}","NO, I did not find any bad smell"
+"/** 
+ * Color-int to color-string.
+ * @param colorInt The color-int.
+ * @return color-string
+ */
+public static String int2ArgbString(@ColorInt final int colorInt){
+  String color=Integer.toHexString(colorInt);
+  while (color.length() < 6) {
+    color=""0"" + color;
+  }
+  while (color.length() < 8) {
+    color=""f"" + color;
+  }
+  return ""#"" + color;
+}","NO, I did not find any bad smell","/** 
+ * Color-int to color-string.
+ * @param colorInt The color-int.
+ * @return color-string
+ */
+public static String int2ArgbString(@ColorInt final int colorInt){
+  String color=Integer.toHexString(colorInt);
+  while (color.length() < 6) {
+    color=""0"" + color;
+  }
+  while (color.length() < 8) {
+    color=""f"" + color;
+  }
+  return ""#"" + color;
+}",,False,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Color-int to color-string.\n * @param colorInt The color-int.\n * @return color-string\n */\npublic static String int2ArgbString(@ColorInt final int colorInt){\n  String color=Integer.toHexString(colorInt);\n  while (color.length() < 6) {\n    color=\""0\"" + color;\n  }\n  while (color.length() < 8) {\n    color=\""f\"" + color;\n  }\n  return \""#\"" + color;\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Color-int to color-string.\n * @param colorInt The color-int.\n * @return color-string\n */\npublic static String int2ArgbString(@ColorInt final int colorInt){\n  String color=Integer.toHexString(colorInt);\n  while (color.length() < 6) {\n    color=\""0\"" + color;\n  }\n  while (color.length() < 8) {\n    color=\""f\"" + color;\n  }\n  return \""#\"" + color;\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * Color-int to color-string.
+ * @param colorInt The color-int.
+ * @return color-string
+ */
+public static String int2ArgbString(@ColorInt final int colorInt){
+  String color=Integer.toHexString(colorInt);
+  while (color.length() < 6) {
+    color=""0"" + color;
+  }
+  while (color.length() < 8) {
+    color=""f"" + color;
+  }
+  return ""#"" + color;
+}","NO, I did not find any bad smell"
+"/** 
+ * Return the top fragment which is shown.
+ * @param fm The manager of fragment.
+ * @return the top fragment which is shown
+ */
+public static Fragment getTopShow(@NonNull final FragmentManager fm){
+  return getTopShowIsInStack(fm,null,false);
+}","NO, I did not find any bad smell","/** 
+ * Return the top fragment which is shown.
+ * @param fm The manager of fragment.
+ * @return the top fragment which is shown
+ */
+public static Fragment getTopShow(@NonNull final FragmentManager fm){
+  return getTopShowIsInStack(fm,null,false);
+}",,False,False,,"[{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return the top fragment which is shown.\n * @param fm The manager of fragment.\n * @return the top fragment which is shown\n */\npublic static Fragment getTopShow(@NonNull final FragmentManager fm){\n  return getTopShowIsInStack(fm,null,false);\n}""}]}]","{""model"": ""gpt-5.4"", ""input"": [{""role"": ""system"", ""content"": [{""type"": ""input_text"", ""text"": ""The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.\n   * Long Method\n   * Multifaceted Abstraction\n   * Long Parameter List\n   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.\n   Please start your answer with \u201cYES I found bad smells\u201d when you find any bad smell. Otherwise, start your answer with \u201cNO, I did not find any bad smell\u201d.\n   When you start to list the detected bad smells, always put in your answer \u201cthe bad smells are:\u201d amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...\n   ""}]}, {""role"": ""user"", ""content"": [{""type"": ""input_text"", ""text"": ""/** \n * Return the top fragment which is shown.\n * @param fm The manager of fragment.\n * @return the top fragment which is shown\n */\npublic static Fragment getTopShow(@NonNull final FragmentManager fm){\n  return getTopShowIsInStack(fm,null,false);\n}""}]}], ""max_output_tokens"": 4096, ""text"": {""verbosity"": ""low""}}","The list below presents common code smells (aka bad smells). I need to check if the Java code provided at the end of the input contains at least one of them.
+   * Long Method
+   * Multifaceted Abstraction
+   * Long Parameter List
+   Could you please identify which smells occur in the following code? However, do not describe the smells, just list them.
+   Please start your answer with “YES I found bad smells” when you find any bad smell. Otherwise, start your answer with “NO, I did not find any bad smell”.
+   When you start to list the detected bad smells, always put in your answer “the bad smells are:” amongst the text your answer and always separate it in this format: 1. Long method, 2. Multifaceted abstraction ...
+   
+
+/** 
+ * Return the top fragment which is shown.
+ * @param fm The manager of fragment.
+ * @return the top fragment which is shown
+ */
+public static Fragment getTopShow(@NonNull final FragmentManager fm){
+  return getTopShowIsInStack(fm,null,false);
+}","NO, I did not find any bad smell"

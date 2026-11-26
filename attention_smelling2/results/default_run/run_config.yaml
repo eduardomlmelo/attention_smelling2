@@ -1,0 +1,18 @@
+data:
+  download_url: https://drive.google.com/file/d/1M4ZTBWNLBqQgnLTLI5R_-_UXlmjvezlp/view?usp=sharing
+  raw_path: data/raw/MasterDataset.csv
+hyper_parameters:
+  frequency_penalty: 0.5
+  logprobs: true
+  presence_penalty: 0.2
+  temperature: 0.3
+  top_p: 0.9
+hyperparameters:
+  reasoning_effort: None
+  verbosity: Low
+llm:
+  backend: openai
+  max_output_tokens: 4096
+  model: gpt-5.4
+project_name: CodeSmellDetection_LLM
+seed: 42

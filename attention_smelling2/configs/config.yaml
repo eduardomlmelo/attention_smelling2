@@ -1,0 +1,32 @@
+# configs/config.yaml
+
+project_name: "CodeSmellDetection_LLM"
+
+# Configurações de Reprodutibilidade
+seed: 42
+
+# Configurações de Dados
+data:
+  download_url: "https://drive.google.com/file/d/1M4ZTBWNLBqQgnLTLI5R_-_UXlmjvezlp/view?usp=sharing"
+  raw_path: "data/raw/MasterDataset.csv" # Caminho sugerido para salvar/ler localmente se necessário
+
+
+# Configurações do Modelo (LLM) - 
+llm:
+  backend: gemini
+  model: gemini-3.1-pro-preview
+  max_output_tokens: 4096
+
+# Hiperparâmetros para o Experimento 4 (Tuning)
+hyperparameters:
+  reasoning_effort: 'None'
+  verbosity: 'Low'
+
+# Hiperparâmetros antigos(não são mais configuráveis)
+hyper_parameters:
+  temperature: 0.3
+  top_p: 0.9
+  frequency_penalty: 0.5
+  presence_penalty: 0.2
+  logprobs: True
+

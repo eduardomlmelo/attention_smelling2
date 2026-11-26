@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.vscode/
+*.pyc
+.idea/
+.env
+.relatorio_attention.md

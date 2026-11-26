@@ -1,0 +1,74 @@
+{
+    "seed": 42,
+    "num_experiments": 3,
+    "is_mock": false,
+    "results": {
+        "EXP1": {
+            "LONG METHOD": {
+                "accuracy": 0.9,
+                "f1_score": 0.898989898989899,
+                "auc_score": 0.9
+            },
+            "LONG PARAMETER LIST": {
+                "accuracy": 1.0,
+                "f1_score": 1.0,
+                "auc_score": 1.0
+            },
+            "MULTIFACETED ABSTRACTION": {
+                "accuracy": 0.4,
+                "f1_score": 0.2857142857142857,
+                "auc_score": 0.4
+            },
+            "ALL": {
+                "accuracy": 0.7666666666666667,
+                "f1_score": 0.7407407407407407,
+                "auc_score": 0.6749999999999999
+            }
+        },
+        "EXP2": {
+            "LONG METHOD": {
+                "accuracy": 0.5,
+                "f1_score": 0.3333333333333333,
+                "auc_score": 0.5
+            },
+            "LONG PARAMETER LIST": {
+                "accuracy": 0.5,
+                "f1_score": 0.3333333333333333,
+                "auc_score": 0.5
+            },
+            "MULTIFACETED ABSTRACTION": {
+                "accuracy": 0.5,
+                "f1_score": 0.3333333333333333,
+                "auc_score": 0.5
+            },
+            "ALL": {
+                "accuracy": 0.8333333333333334,
+                "f1_score": 0.9090909090909091,
+                "auc_score": 0.5
+            }
+        },
+        "EXP3": {
+            "LONG METHOD": {
+                "accuracy": 0.5,
+                "f1_score": 0.3333333333333333,
+                "auc_score": 0.5
+            },
+            "LONG PARAMETER LIST": {
+                "accuracy": 0.5,
+                "f1_score": 0.3333333333333333,
+                "auc_score": 0.5
+            },
+            "MULTIFACETED ABSTRACTION": {
+                "accuracy": 0.5,
+                "f1_score": 0.3333333333333333,
+                "auc_score": 0.5
+            },
+            "ALL": {
+                "accuracy": 0.8333333333333334,
+                "f1_score": 0.9090909090909091,
+                "auc_score": 0.5
+            }
+        }
+    },
+    "total_time_seconds": 63.12
+}

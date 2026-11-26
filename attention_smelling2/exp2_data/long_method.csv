@@ -1,0 +1,725 @@
+method_source,llm_raw_response,llm_user_msg,llm_error,llm_classification,is_long_method,llm_error_type,llm_prompt_messages,llm_payload,llm_full_prompt
+"/** 
+ * Return type of network. <p>Must hold  {@code <uses-permission android:name=""android.permission.ACCESS_NETWORK_STATE"" />}</p>
+ * @return type of network<ul> <li> {@link NetworkUtils.NetworkType#NETWORK_ETHERNET} </li><li> {@link NetworkUtils.NetworkType#NETWORK_WIFI    } </li><li> {@link NetworkUtils.NetworkType#NETWORK_4G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_3G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_2G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_UNKNOWN } </li><li> {@link NetworkUtils.NetworkType#NETWORK_NO      } </li></ul>
+ */
+@RequiresPermission(ACCESS_NETWORK_STATE) public static NetworkType getNetworkType(){
+  if (isEthernet()) {
+    return NetworkType.NETWORK_ETHERNET;
+  }
+  NetworkInfo info=getActiveNetworkInfo();
+  if (info != null && info.isAvailable()) {
+    if (info.getType() == ConnectivityManager.TYPE_WIFI) {
+      return NetworkType.NETWORK_WIFI;
+    }
+ else     if (info.getType() == ConnectivityManager.TYPE_MOBILE) {
+switch (info.getSubtype()) {
+case TelephonyManager.NETWORK_TYPE_GSM:
+case TelephonyManager.NETWORK_TYPE_GPRS:
+case TelephonyManager.NETWORK_TYPE_CDMA:
+case TelephonyManager.NETWORK_TYPE_EDGE:
+case TelephonyManager.NETWORK_TYPE_1xRTT:
+case TelephonyManager.NETWORK_TYPE_IDEN:
+        return NetworkType.NETWORK_2G;
+case TelephonyManager.NETWORK_TYPE_TD_SCDMA:
+case TelephonyManager.NETWORK_TYPE_EVDO_A:
+case TelephonyManager.NETWORK_TYPE_UMTS:
+case TelephonyManager.NETWORK_TYPE_EVDO_0:
+case TelephonyManager.NETWORK_TYPE_HSDPA:
+case TelephonyManager.NETWORK_TYPE_HSUPA:
+case TelephonyManager.NETWORK_TYPE_HSPA:
+case TelephonyManager.NETWORK_TYPE_EVDO_B:
+case TelephonyManager.NETWORK_TYPE_EHRPD:
+case TelephonyManager.NETWORK_TYPE_HSPAP:
+      return NetworkType.NETWORK_3G;
+case TelephonyManager.NETWORK_TYPE_IWLAN:
+case TelephonyManager.NETWORK_TYPE_LTE:
+    return NetworkType.NETWORK_4G;
+case TelephonyManager.NETWORK_TYPE_NR:
+  return NetworkType.NETWORK_5G;
+default :
+String subtypeName=info.getSubtypeName();
+if (subtypeName.equalsIgnoreCase(""TD-SCDMA"") || subtypeName.equalsIgnoreCase(""WCDMA"") || subtypeName.equalsIgnoreCase(""CDMA2000"")) {
+return NetworkType.NETWORK_3G;
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+return NetworkType.NETWORK_NO;
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+/** 
+ * Return type of network. <p>Must hold  {@code <uses-permission android:name=""android.permission.ACCESS_NETWORK_STATE"" />}</p>
+ * @return type of network<ul> <li> {@link NetworkUtils.NetworkType#NETWORK_ETHERNET} </li><li> {@link NetworkUtils.NetworkType#NETWORK_WIFI    } </li><li> {@link NetworkUtils.NetworkType#NETWORK_4G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_3G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_2G      } </li><li> {@link NetworkUtils.NetworkType#NETWORK_UNKNOWN } </li><li> {@link NetworkUtils.NetworkType#NETWORK_NO      } </li></ul>
+ */
+@RequiresPermission(ACCESS_NETWORK_STATE) public static NetworkType getNetworkType(){
+  if (isEthernet()) {
+    return NetworkType.NETWORK_ETHERNET;
+  }
+  NetworkInfo info=getActiveNetworkInfo();
+  if (info != null && info.isAvailable()) {
+    if (info.getType() == ConnectivityManager.TYPE_WIFI) {
+      return NetworkType.NETWORK_WIFI;
+    }
+ else     if (info.getType() == ConnectivityManager.TYPE_MOBILE) {
+switch (info.getSubtype()) {
+case TelephonyManager.NETWORK_TYPE_GSM:
+case TelephonyManager.NETWORK_TYPE_GPRS:
+case TelephonyManager.NETWORK_TYPE_CDMA:
+case TelephonyManager.NETWORK_TYPE_EDGE:
+case TelephonyManager.NETWORK_TYPE_1xRTT:
+case TelephonyManager.NETWORK_TYPE_IDEN:
+        return NetworkType.NETWORK_2G;
+case TelephonyManager.NETWORK_TYPE_TD_SCDMA:
+case TelephonyManager.NETWORK_TYPE_EVDO_A:
+case TelephonyManager.NETWORK_TYPE_UMTS:
+case TelephonyManager.NETWORK_TYPE_EVDO_0:
+case TelephonyManager.NETWORK_TYPE_HSDPA:
+case TelephonyManager.NETWORK_TYPE_HSUPA:
+case TelephonyManager.NETWORK_TYPE_HSPA:
+case TelephonyManager.NETWORK_TYPE_EVDO_B:
+case TelephonyManager.NETWORK_TYPE_EHRPD:
+case TelephonyManager.NETWORK_TYPE_HSPAP:
+      return NetworkType.NETWORK_3G;
+case TelephonyManager.NETWORK_TYPE_IWLAN:
+case TelephonyManager.NETWORK_TYPE_LTE:
+    return NetworkType.NETWORK_4G;
+case TelephonyManager.NETWORK_TYPE_NR:
+  return NetworkType.NETWORK_5G;
+default :
+String subtypeName=info.getSubtypeName();
+if (subtypeName.equalsIgnoreCase(""TD-SCDMA"") || subtypeName.equalsIgnoreCase(""WCDMA"") || subtypeName.equalsIgnoreCase(""CDMA2000"")) {
+return NetworkType.NETWORK_3G;
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+}
+ else {
+return NetworkType.NETWORK_UNKNOWN;
+}
+}
+return NetworkType.NETWORK_NO;
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"/** 
+ * Executes the given closure on each element in the array. <p> If the input array or closure is null, there is no change made.
+ * @param array   The array.
+ * @param closure the closure to perform, may be null
+ */
+public static <E>void forAllDo(@Nullable Object array,@Nullable Closure<E> closure){
+  if (array == null || closure == null)   return;
+  if (array instanceof Object[]) {
+    Object[] objects=(Object[])array;
+    for (int i=0, length=objects.length; i < length; i++) {
+      Object ele=objects[i];
+      closure.execute(i,(E)ele);
+    }
+  }
+ else   if (array instanceof boolean[]) {
+    boolean[] booleans=(boolean[])array;
+    for (int i=0, length=booleans.length; i < length; i++) {
+      boolean ele=booleans[i];
+      closure.execute(i,(E)(ele ? Boolean.TRUE : Boolean.FALSE));
+    }
+  }
+ else   if (array instanceof byte[]) {
+    byte[] bytes=(byte[])array;
+    for (int i=0, length=bytes.length; i < length; i++) {
+      byte ele=bytes[i];
+      closure.execute(i,(E)Byte.valueOf(ele));
+    }
+  }
+ else   if (array instanceof char[]) {
+    char[] chars=(char[])array;
+    for (int i=0, length=chars.length; i < length; i++) {
+      char ele=chars[i];
+      closure.execute(i,(E)Character.valueOf(ele));
+    }
+  }
+ else   if (array instanceof short[]) {
+    short[] shorts=(short[])array;
+    for (int i=0, length=shorts.length; i < length; i++) {
+      short ele=shorts[i];
+      closure.execute(i,(E)Short.valueOf(ele));
+    }
+  }
+ else   if (array instanceof int[]) {
+    int[] ints=(int[])array;
+    for (int i=0, length=ints.length; i < length; i++) {
+      int ele=ints[i];
+      closure.execute(i,(E)Integer.valueOf(ele));
+    }
+  }
+ else   if (array instanceof long[]) {
+    long[] longs=(long[])array;
+    for (int i=0, length=longs.length; i < length; i++) {
+      long ele=longs[i];
+      closure.execute(i,(E)Long.valueOf(ele));
+    }
+  }
+ else   if (array instanceof float[]) {
+    float[] floats=(float[])array;
+    for (int i=0, length=floats.length; i < length; i++) {
+      float ele=floats[i];
+      closure.execute(i,(E)Float.valueOf(ele));
+    }
+  }
+ else   if (array instanceof double[]) {
+    double[] doubles=(double[])array;
+    for (int i=0, length=doubles.length; i < length; i++) {
+      double ele=doubles[i];
+      closure.execute(i,(E)Double.valueOf(ele));
+    }
+  }
+ else {
+    throw new IllegalArgumentException(""Not an array: "" + array.getClass());
+  }
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+/** 
+ * Executes the given closure on each element in the array. <p> If the input array or closure is null, there is no change made.
+ * @param array   The array.
+ * @param closure the closure to perform, may be null
+ */
+public static <E>void forAllDo(@Nullable Object array,@Nullable Closure<E> closure){
+  if (array == null || closure == null)   return;
+  if (array instanceof Object[]) {
+    Object[] objects=(Object[])array;
+    for (int i=0, length=objects.length; i < length; i++) {
+      Object ele=objects[i];
+      closure.execute(i,(E)ele);
+    }
+  }
+ else   if (array instanceof boolean[]) {
+    boolean[] booleans=(boolean[])array;
+    for (int i=0, length=booleans.length; i < length; i++) {
+      boolean ele=booleans[i];
+      closure.execute(i,(E)(ele ? Boolean.TRUE : Boolean.FALSE));
+    }
+  }
+ else   if (array instanceof byte[]) {
+    byte[] bytes=(byte[])array;
+    for (int i=0, length=bytes.length; i < length; i++) {
+      byte ele=bytes[i];
+      closure.execute(i,(E)Byte.valueOf(ele));
+    }
+  }
+ else   if (array instanceof char[]) {
+    char[] chars=(char[])array;
+    for (int i=0, length=chars.length; i < length; i++) {
+      char ele=chars[i];
+      closure.execute(i,(E)Character.valueOf(ele));
+    }
+  }
+ else   if (array instanceof short[]) {
+    short[] shorts=(short[])array;
+    for (int i=0, length=shorts.length; i < length; i++) {
+      short ele=shorts[i];
+      closure.execute(i,(E)Short.valueOf(ele));
+    }
+  }
+ else   if (array instanceof int[]) {
+    int[] ints=(int[])array;
+    for (int i=0, length=ints.length; i < length; i++) {
+      int ele=ints[i];
+      closure.execute(i,(E)Integer.valueOf(ele));
+    }
+  }
+ else   if (array instanceof long[]) {
+    long[] longs=(long[])array;
+    for (int i=0, length=longs.length; i < length; i++) {
+      long ele=longs[i];
+      closure.execute(i,(E)Long.valueOf(ele));
+    }
+  }
+ else   if (array instanceof float[]) {
+    float[] floats=(float[])array;
+    for (int i=0, length=floats.length; i < length; i++) {
+      float ele=floats[i];
+      closure.execute(i,(E)Float.valueOf(ele));
+    }
+  }
+ else   if (array instanceof double[]) {
+    double[] doubles=(double[])array;
+    for (int i=0, length=doubles.length; i < length; i++) {
+      double ele=doubles[i];
+      closure.execute(i,(E)Double.valueOf(ele));
+    }
+  }
+ else {
+    throw new IllegalArgumentException(""Not an array: "" + array.getClass());
+  }
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"/** 
+ * Return the string of array.
+ * @param array The array.
+ * @return the string of array
+ */
+@NonNull public static String toString(@Nullable Object array){
+  if (array == null)   return ""null"";
+  if (array instanceof Object[]) {
+    return Arrays.deepToString((Object[])array);
+  }
+ else   if (array instanceof boolean[]) {
+    return Arrays.toString((boolean[])array);
+  }
+ else   if (array instanceof byte[]) {
+    return Arrays.toString((byte[])array);
+  }
+ else   if (array instanceof char[]) {
+    return Arrays.toString((char[])array);
+  }
+ else   if (array instanceof double[]) {
+    return Arrays.toString((double[])array);
+  }
+ else   if (array instanceof float[]) {
+    return Arrays.toString((float[])array);
+  }
+ else   if (array instanceof int[]) {
+    return Arrays.toString((int[])array);
+  }
+ else   if (array instanceof long[]) {
+    return Arrays.toString((long[])array);
+  }
+ else   if (array instanceof short[]) {
+    return Arrays.toString((short[])array);
+  }
+  throw new IllegalArgumentException(""Array has incompatible type: "" + array.getClass());
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+/** 
+ * Return the string of array.
+ * @param array The array.
+ * @return the string of array
+ */
+@NonNull public static String toString(@Nullable Object array){
+  if (array == null)   return ""null"";
+  if (array instanceof Object[]) {
+    return Arrays.deepToString((Object[])array);
+  }
+ else   if (array instanceof boolean[]) {
+    return Arrays.toString((boolean[])array);
+  }
+ else   if (array instanceof byte[]) {
+    return Arrays.toString((byte[])array);
+  }
+ else   if (array instanceof char[]) {
+    return Arrays.toString((char[])array);
+  }
+ else   if (array instanceof double[]) {
+    return Arrays.toString((double[])array);
+  }
+ else   if (array instanceof float[]) {
+    return Arrays.toString((float[])array);
+  }
+ else   if (array instanceof int[]) {
+    return Arrays.toString((int[])array);
+  }
+ else   if (array instanceof long[]) {
+    return Arrays.toString((long[])array);
+  }
+ else   if (array instanceof short[]) {
+    return Arrays.toString((short[])array);
+  }
+  throw new IllegalArgumentException(""Array has incompatible type: "" + array.getClass());
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"/** 
+ * Return the foreground process name. <p>Target APIs greater than 21 must hold {@code <uses-permission android:name=""android.permission.PACKAGE_USAGE_STATS"" />}</p>
+ * @return the foreground process name
+ */
+public static String getForegroundProcessName(){
+  ActivityManager am=(ActivityManager)Utils.getApp().getSystemService(Context.ACTIVITY_SERVICE);
+  List<ActivityManager.RunningAppProcessInfo> pInfo=am.getRunningAppProcesses();
+  if (pInfo != null && pInfo.size() > 0) {
+    for (    ActivityManager.RunningAppProcessInfo aInfo : pInfo) {
+      if (aInfo.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+        return aInfo.processName;
+      }
+    }
+  }
+  if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {
+    PackageManager pm=Utils.getApp().getPackageManager();
+    Intent intent=new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+    List<ResolveInfo> list=pm.queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+    Log.i(""ProcessUtils"",list.toString());
+    if (list.size() <= 0) {
+      Log.i(""ProcessUtils"",""getForegroundProcessName: noun of access to usage information."");
+      return """";
+    }
+    try {
+      ApplicationInfo info=pm.getApplicationInfo(Utils.getApp().getPackageName(),0);
+      AppOpsManager aom=(AppOpsManager)Utils.getApp().getSystemService(Context.APP_OPS_SERVICE);
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Utils.getApp().startActivity(intent);
+      }
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        Log.i(""ProcessUtils"",""getForegroundProcessName: refuse to device usage stats."");
+        return """";
+      }
+      UsageStatsManager usageStatsManager=(UsageStatsManager)Utils.getApp().getSystemService(Context.USAGE_STATS_SERVICE);
+      List<UsageStats> usageStatsList=null;
+      if (usageStatsManager != null) {
+        long endTime=System.currentTimeMillis();
+        long beginTime=endTime - 86400000 * 7;
+        usageStatsList=usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_BEST,beginTime,endTime);
+      }
+      if (usageStatsList == null || usageStatsList.isEmpty())       return """";
+      UsageStats recentStats=null;
+      for (      UsageStats usageStats : usageStatsList) {
+        if (recentStats == null || usageStats.getLastTimeUsed() > recentStats.getLastTimeUsed()) {
+          recentStats=usageStats;
+        }
+      }
+      return recentStats == null ? null : recentStats.getPackageName();
+    }
+ catch (    PackageManager.NameNotFoundException e) {
+      e.printStackTrace();
+    }
+  }
+  return """";
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+/** 
+ * Return the foreground process name. <p>Target APIs greater than 21 must hold {@code <uses-permission android:name=""android.permission.PACKAGE_USAGE_STATS"" />}</p>
+ * @return the foreground process name
+ */
+public static String getForegroundProcessName(){
+  ActivityManager am=(ActivityManager)Utils.getApp().getSystemService(Context.ACTIVITY_SERVICE);
+  List<ActivityManager.RunningAppProcessInfo> pInfo=am.getRunningAppProcesses();
+  if (pInfo != null && pInfo.size() > 0) {
+    for (    ActivityManager.RunningAppProcessInfo aInfo : pInfo) {
+      if (aInfo.importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND) {
+        return aInfo.processName;
+      }
+    }
+  }
+  if (android.os.Build.VERSION.SDK_INT > android.os.Build.VERSION_CODES.LOLLIPOP) {
+    PackageManager pm=Utils.getApp().getPackageManager();
+    Intent intent=new Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS);
+    List<ResolveInfo> list=pm.queryIntentActivities(intent,PackageManager.MATCH_DEFAULT_ONLY);
+    Log.i(""ProcessUtils"",list.toString());
+    if (list.size() <= 0) {
+      Log.i(""ProcessUtils"",""getForegroundProcessName: noun of access to usage information."");
+      return """";
+    }
+    try {
+      ApplicationInfo info=pm.getApplicationInfo(Utils.getApp().getPackageName(),0);
+      AppOpsManager aom=(AppOpsManager)Utils.getApp().getSystemService(Context.APP_OPS_SERVICE);
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Utils.getApp().startActivity(intent);
+      }
+      if (aom.checkOpNoThrow(AppOpsManager.OPSTR_GET_USAGE_STATS,info.uid,info.packageName) != AppOpsManager.MODE_ALLOWED) {
+        Log.i(""ProcessUtils"",""getForegroundProcessName: refuse to device usage stats."");
+        return """";
+      }
+      UsageStatsManager usageStatsManager=(UsageStatsManager)Utils.getApp().getSystemService(Context.USAGE_STATS_SERVICE);
+      List<UsageStats> usageStatsList=null;
+      if (usageStatsManager != null) {
+        long endTime=System.currentTimeMillis();
+        long beginTime=endTime - 86400000 * 7;
+        usageStatsList=usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_BEST,beginTime,endTime);
+      }
+      if (usageStatsList == null || usageStatsList.isEmpty())       return """";
+      UsageStats recentStats=null;
+      for (      UsageStats usageStats : usageStatsList) {
+        if (recentStats == null || usageStats.getLastTimeUsed() > recentStats.getLastTimeUsed()) {
+          recentStats=usageStats;
+        }
+      }
+      return recentStats == null ? null : recentStats.getPackageName();
+    }
+ catch (    PackageManager.NameNotFoundException e) {
+      e.printStackTrace();
+    }
+  }
+  return """";
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"/** 
+ * Return whether object is empty.
+ * @param obj The object.
+ * @return {@code true}: yes<br> {@code false}: no
+ */
+public static boolean isEmpty(final Object obj){
+  if (obj == null) {
+    return true;
+  }
+  if (obj.getClass().isArray() && Array.getLength(obj) == 0) {
+    return true;
+  }
+  if (obj instanceof CharSequence && obj.toString().length() == 0) {
+    return true;
+  }
+  if (obj instanceof Collection && ((Collection)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof Map && ((Map)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SimpleArrayMap && ((SimpleArrayMap)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SparseArray && ((SparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseBooleanArray && ((SparseBooleanArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseIntArray && ((SparseIntArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+    if (obj instanceof SparseLongArray && ((SparseLongArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  if (obj instanceof LongSparseArray && ((LongSparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+    if (obj instanceof android.util.LongSparseArray && ((android.util.LongSparseArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+public static boolean isEmpty(final CharSequence obj){
+  return obj == null || obj.toString().length() == 0;
+}
+public static boolean isEmpty(final Collection obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final Map obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SimpleArrayMap obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseBooleanArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseIntArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN_MR2) public static boolean isEmpty(final SparseLongArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN) public static boolean isEmpty(final android.util.LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+/** 
+ * Return whether object is empty.
+ * @param obj The object.
+ * @return {@code true}: yes<br> {@code false}: no
+ */
+public static boolean isEmpty(final Object obj){
+  if (obj == null) {
+    return true;
+  }
+  if (obj.getClass().isArray() && Array.getLength(obj) == 0) {
+    return true;
+  }
+  if (obj instanceof CharSequence && obj.toString().length() == 0) {
+    return true;
+  }
+  if (obj instanceof Collection && ((Collection)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof Map && ((Map)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SimpleArrayMap && ((SimpleArrayMap)obj).isEmpty()) {
+    return true;
+  }
+  if (obj instanceof SparseArray && ((SparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseBooleanArray && ((SparseBooleanArray)obj).size() == 0) {
+    return true;
+  }
+  if (obj instanceof SparseIntArray && ((SparseIntArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR2) {
+    if (obj instanceof SparseLongArray && ((SparseLongArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  if (obj instanceof LongSparseArray && ((LongSparseArray)obj).size() == 0) {
+    return true;
+  }
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN) {
+    if (obj instanceof android.util.LongSparseArray && ((android.util.LongSparseArray)obj).size() == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+public static boolean isEmpty(final CharSequence obj){
+  return obj == null || obj.toString().length() == 0;
+}
+public static boolean isEmpty(final Collection obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final Map obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SimpleArrayMap obj){
+  return obj == null || obj.isEmpty();
+}
+public static boolean isEmpty(final SparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseBooleanArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final SparseIntArray obj){
+  return obj == null || obj.size() == 0;
+}
+public static boolean isEmpty(final LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN_MR2) public static boolean isEmpty(final SparseLongArray obj){
+  return obj == null || obj.size() == 0;
+}
+@RequiresApi(api=Build.VERSION_CODES.JELLY_BEAN) public static boolean isEmpty(final android.util.LongSparseArray obj){
+  return obj == null || obj.size() == 0;
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+public String getClassName(){
+  return className;
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,
+"/** 
+ * It'll be injected the bus who have  {@link Bus} annotationby function of  {@link BusUtils#registerBus} when execute transform task.
+ */
+private void init(){
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+/** 
+ * It'll be injected the bus who have  {@link Bus} annotationby function of  {@link BusUtils#registerBus} when execute transform task.
+ */
+private void init(){
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,
+"/** 
+ * Sets the notification light color for notifications posted to this channel, if lights are {@link NotificationChannel#enableLights(boolean) enabled} on this channel and the device supports that feature.<p> Only modifiable before the channel is submitted to {@link NotificationManager#createNotificationChannel(NotificationChannel)}.
+ */
+public ChannelConfig setLightColor(int argb){
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    mNotificationChannel.setLightColor(argb);
+  }
+  return this;
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+/** 
+ * Sets the notification light color for notifications posted to this channel, if lights are {@link NotificationChannel#enableLights(boolean) enabled} on this channel and the device supports that feature.<p> Only modifiable before the channel is submitted to {@link NotificationManager#createNotificationChannel(NotificationChannel)}.
+ */
+public ChannelConfig setLightColor(int argb){
+  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    mNotificationChannel.setLightColor(argb);
+  }
+  return this;
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,
+"/** 
+ * Color-int to color-string.
+ * @param colorInt The color-int.
+ * @return color-string
+ */
+public static String int2ArgbString(@ColorInt final int colorInt){
+  String color=Integer.toHexString(colorInt);
+  while (color.length() < 6) {
+    color=""0"" + color;
+  }
+  while (color.length() < 8) {
+    color=""f"" + color;
+  }
+  return ""#"" + color;
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+/** 
+ * Color-int to color-string.
+ * @param colorInt The color-int.
+ * @return color-string
+ */
+public static String int2ArgbString(@ColorInt final int colorInt){
+  String color=Integer.toHexString(colorInt);
+  while (color.length() < 6) {
+    color=""0"" + color;
+  }
+  while (color.length() < 8) {
+    color=""f"" + color;
+  }
+  return ""#"" + color;
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,
+"/** 
+ * Return the top fragment which is shown.
+ * @param fm The manager of fragment.
+ * @return the top fragment which is shown
+ */
+public static Fragment getTopShow(@NonNull final FragmentManager fm){
+  return getTopShowIsInStack(fm,null,false);
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+/** 
+ * Return the top fragment which is shown.
+ * @param fm The manager of fragment.
+ * @return the top fragment which is shown
+ */
+public static Fragment getTopShow(@NonNull final FragmentManager fm){
+  return getTopShowIsInStack(fm,null,false);
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,

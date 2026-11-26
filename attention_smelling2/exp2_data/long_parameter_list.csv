@@ -1,0 +1,97 @@
+method_source,llm_raw_response,llm_user_msg,llm_error,llm_classification,is_long_list,llm_error_type,llm_prompt_messages,llm_payload,llm_full_prompt
+"@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  view.setX(Math.min(Math.max(0,view.getX() + dx),rootViewWidth - viewWidth));
+  view.setY(Math.min(Math.max(statusBarHeight,view.getY() + dy),rootViewHeight - viewHeight));
+  return true;
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+@Override public boolean onMove(View view,int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event){
+  view.setX(Math.min(Math.max(0,view.getX() + dx),rootViewWidth - viewWidth));
+  view.setY(Math.min(Math.max(statusBarHeight,view.getY() + dy),rootViewHeight - viewHeight));
+  return true;
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+public void drawLeadingMargin(final Canvas c,final Paint p,final int x,final int dir,final int top,final int baseline,final int bottom,final CharSequence text,final int start,final int end,final boolean first,final Layout layout){
+  Paint.Style style=p.getStyle();
+  int color=p.getColor();
+  p.setStyle(Paint.Style.FILL);
+  p.setColor(this.color);
+  c.drawRect(x,top,x + dir * stripeWidth,bottom,p);
+  p.setStyle(style);
+  p.setColor(color);
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"public abstract boolean onMove(View view,@Direction int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event);",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+public abstract boolean onMove(View view,@Direction int direction,int x,int y,int dx,int dy,int totalX,int totalY,MotionEvent event);
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"public abstract boolean onStop(View view,@Direction int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event);",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+public abstract boolean onStop(View view,@Direction int direction,int x,int y,int totalX,int totalY,int vx,int vy,MotionEvent event);
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"static void registerBus4Test(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  getInstance().registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,priority);
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+static void registerBus4Test(String tag,String className,String funName,String paramType,String paramName,boolean sticky,String threadMode,int priority){
+  getInstance().registerBus(tag,className,funName,paramType,paramName,sticky,threadMode,priority);
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,True,,,,
+"@Test public void upperFirstLetter(){
+  assertEquals(""Blankj"",StringUtils.upperFirstLetter(""blankj""));
+  assertEquals(""Blankj"",StringUtils.upperFirstLetter(""Blankj""));
+  assertEquals(""1Blankj"",StringUtils.upperFirstLetter(""1Blankj""));
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+@Test public void upperFirstLetter(){
+  assertEquals(""Blankj"",StringUtils.upperFirstLetter(""blankj""));
+  assertEquals(""Blankj"",StringUtils.upperFirstLetter(""Blankj""));
+  assertEquals(""1Blankj"",StringUtils.upperFirstLetter(""1Blankj""));
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,
+"private DebugUtils(){
+  throw new UnsupportedOperationException(""u can't instantiate me..."");
+}
+private DebugUtils(){
+  throw new UnsupportedOperationException(""u can't instantiate me..."");
+}",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+private DebugUtils(){
+  throw new UnsupportedOperationException(""u can't instantiate me..."");
+}
+private DebugUtils(){
+  throw new UnsupportedOperationException(""u can't instantiate me..."");
+}
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,
+long countByExample(SmsHomeRecommendProductExample example);,400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+long countByExample(SmsHomeRecommendProductExample example);
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,
+int updateByPrimaryKey(CmsSubjectCategory record);,400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+int updateByPrimaryKey(CmsSubjectCategory record);
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,
+"int updateByExampleSelective(@Param(""record"") OmsCompanyAddress record,@Param(""example"") OmsCompanyAddressExample example);",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,"
+*** SOURCE CODE: BEGIN ***
+int updateByExampleSelective(@Param(""record"") OmsCompanyAddress record,@Param(""example"") OmsCompanyAddressExample example);
+*** SOURCE CODE: END ***
+",400 Client Error: Bad Request for url: https://api.openai.com/v1/chat/completions,ERROR,False,,,,
