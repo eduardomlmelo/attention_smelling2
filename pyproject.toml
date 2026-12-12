@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "attention-smelling-shared"
+version = "1.0.0"
+description = "Shared reproducible experiment infrastructure for attention_smelling2 and crowdsmelling."
+requires-python = ">=3.10"
+dependencies = [
+    "pandas>=2.2.2",
+    "scikit-learn>=1.5.1",
+    "numpy>=1.26.4",
+    "statsmodels>=0.14.4",
+    "scipy>=1.13.1",
+    "PyYAML>=6.0.1",
+    "python-dotenv>=1.0.1",
+    "openpyxl>=3.1.5",
+    "matplotlib>=3.9.2",
+    "requests>=2.32.3",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["shared*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
