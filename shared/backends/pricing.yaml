@@ -1,0 +1,57 @@
+# Versioned Pricing Table (shared/backends/pricing.yaml)
+# All prices are expressed in USD per 1,000,000 tokens.
+# Local backends (jev, local) and mock always resolve to 0.0 USD regardless of model name.
+
+version: "1.0.0"
+updated_at: "2026-12-13"
+currency: "USD"
+unit: "per_1m_tokens"
+
+models:
+  # OpenAI (GPT)
+  gpt-4o:
+    provider: openai
+    input_per_1m: 2.50
+    output_per_1m: 10.00
+  gpt-4o-mini:
+    provider: openai
+    input_per_1m: 0.15
+    output_per_1m: 0.60
+  gpt-4.1:
+    provider: openai
+    input_per_1m: 2.00
+    output_per_1m: 8.00
+  gpt-4.1-mini:
+    provider: openai
+    input_per_1m: 0.40
+    output_per_1m: 1.60
+  gpt-5-mini:
+    provider: openai
+    input_per_1m: 0.25
+    output_per_1m: 2.00
+  gpt-5:
+    provider: openai
+    input_per_1m: 1.25
+    output_per_1m: 10.00
+
+  # Google (Gemini)
+  gemini-1.5-pro:
+    provider: gemini
+    input_per_1m: 1.25
+    output_per_1m: 5.00
+  gemini-1.5-flash:
+    provider: gemini
+    input_per_1m: 0.075
+    output_per_1m: 0.30
+  gemini-2.0-flash:
+    provider: gemini
+    input_per_1m: 0.10
+    output_per_1m: 0.40
+  gemini-2.5-flash:
+    provider: gemini
+    input_per_1m: 0.15
+    output_per_1m: 0.60
+  gemini-2.5-pro:
+    provider: gemini
+    input_per_1m: 1.25
+    output_per_1m: 10.00

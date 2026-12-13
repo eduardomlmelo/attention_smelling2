@@ -43,6 +43,18 @@ class ArtifactValidationError(SharedFoundationError):
     """Raised when generated run artifacts fail contract verification."""
 
 
+class BackendError(SharedFoundationError):
+    """Base exception for the unified LLM backend layer."""
+
+
+class BackendConfigError(BackendError):
+    """Raised when LLM backend configuration or parameters are invalid."""
+
+
+class PricingConfigError(BackendError):
+    """Raised when the versioned pricing table is missing, malformed, or invalid."""
+
+
 from shared.config import (  # noqa: E402
     DataConfig,
     ExperimentConfig,
@@ -80,6 +92,16 @@ from shared.secrets import (  # noqa: E402
     resolve_provider_secrets,
     sanitize_secrets,
 )
+from shared.backends import (  # noqa: E402
+    CallTelemetry,
+    LLMBackend,
+    LLMRequest,
+    LLMResponse,
+    PricingTable,
+    RunTelemetryTracker,
+    create_backend,
+    create_backend_from_yaml,
+)
 
 __all__ = [
     "SCHEMA_VERSION",
@@ -94,6 +116,9 @@ __all__ = [
     "RunDirectoryError",
     "SchemaValidationError",
     "ArtifactValidationError",
+    "BackendError",
+    "BackendConfigError",
+    "PricingConfigError",
     "DataConfig",
     "LLMConfig",
     "ExperimentConfig",
@@ -120,4 +145,12 @@ __all__ = [
     "export_run_xlsx",
     "export_run_artifacts",
     "validate_run_directory",
+    "CallTelemetry",
+    "LLMBackend",
+    "LLMRequest",
+    "LLMResponse",
+    "PricingTable",
+    "RunTelemetryTracker",
+    "create_backend",
+    "create_backend_from_yaml",
 ]

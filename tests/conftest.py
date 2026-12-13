@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import pytest
+import requests
 import yaml
 
 
@@ -314,3 +315,87 @@ def build_sample_metrics_report_dict(
             "by_experiment_smell": by_experiment_smell,
         },
     }
+
+
+class FakeHTTPResponse:
+    """Minimal offline requests.Response stand-in for deterministic backend testing."""
+
+    def __init__(
+        self,
+        *,
+        status_code: int = 200,
+        json_data: Any = None,
+        text: str = "",
+        json_error: Exception | None = None,
+    ) -> None:
+        self.status_code = status_code
+        self._json_data = json_data
+        self.text = text
+        self._json_error = json_error
+
+    def json(self) -> Any:
+        if self._json_error is not None:
+            raise self._json_error
+        return self._json_data
+
+
+class FakeHTTPSession(requests.Session):
+    """Offline requests.Session stub capturing outbound calls and replaying queued outcomes."""
+
+    def __init__(self, handler: Callable[[str, dict[str, Any], dict[str, Any], float], Any]) -> None:
+        super().__init__()
+        self._handler = handler
+        self.calls: list[dict[str, Any]] = []
+
+    def post(  # type: ignore[override]
+        self,
+        url: str,
+        data: Any = None,
+        json: Any = None,
+        **kwargs: Any,
+    ) -> FakeHTTPResponse:
+        headers = dict(kwargs.get("headers") or {})
+        timeout = kwargs.get("timeout")
+        self.calls.append(
+            {
+                "url": url,
+                "headers": headers,
+                "json": json,
+                "timeout": timeout,
+            }
+        )
+        outcome = self._handler(url, headers, json, timeout)
+        if isinstance(outcome, Exception):
+            raise outcome
+        return outcome
+
+
+@pytest.fixture
+def make_fake_session():
+    """Factory fixture to build a FakeHTTPSession from a response list or callable handler."""
+
+    def _factory(outcomes: list[Any] | Callable[[str, dict[str, Any], dict[str, Any], float], Any]) -> FakeHTTPSession:
+        if callable(outcomes):
+            return FakeHTTPSession(outcomes)
+        queue = list(outcomes)
+
+        def _seq_handler(url: str, headers: dict[str, Any], payload: dict[str, Any], timeout: float) -> Any:
+            if not queue:
+                raise AssertionError("FakeHTTPSession received more calls than queued outcomes.")
+            return queue.pop(0)
+
+        return FakeHTTPSession(_seq_handler)
+
+    return _factory
+
+
+@pytest.fixture
+def write_pricing_yaml(tmp_path: Path):
+    """Helper fixture to write a custom pricing YAML file to a temporary path."""
+
+    def _write(data: dict[str, Any], filename: str = "custom_pricing.yaml") -> Path:
+        path = tmp_path / filename
+        path.write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        return path
+
+    return _write
