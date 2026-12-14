@@ -227,3 +227,50 @@ class TestMetricsAndTelemetrySchemas:
                 total_time_seconds=1.0,
                 avg_latency_seconds=0.5,
             )
+
+    def test_smell_experiment_metrics_parse_status_counts_round_trip_and_validation(self):
+        metrics = SmellExperimentMetrics(
+            accuracy=0.5,
+            precision=1.0,
+            recall=0.5,
+            f1_score=2 / 3,
+            auc_score=0.75,
+            tp=1,
+            fp=0,
+            tn=0,
+            fn=1,
+            total_samples=4,
+            valid_samples=2,
+            error_samples=2,
+            parse_status_counts={"ok": 2, "parse_error": 1, "empty": 1, "api_error": 0},
+        )
+        serialized = metrics.to_dict()
+        assert serialized["parse_status_counts"] == {
+            "ok": 2,
+            "parse_error": 1,
+            "empty": 1,
+            "api_error": 0,
+        }
+        restored = SmellExperimentMetrics.from_dict(serialized)
+        assert restored.parse_status_counts == serialized["parse_status_counts"]
+
+        # Backward compatibility: absent parse_status_counts defaults to None
+        legacy = {k: v for k, v in serialized.items() if k != "parse_status_counts"}
+        assert SmellExperimentMetrics.from_dict(legacy).parse_status_counts is None
+
+        with pytest.raises(SchemaValidationError):
+            SmellExperimentMetrics(
+                accuracy=0.5,
+                precision=1.0,
+                recall=0.5,
+                f1_score=2 / 3,
+                auc_score=0.75,
+                tp=1,
+                fp=0,
+                tn=0,
+                fn=1,
+                total_samples=4,
+                valid_samples=2,
+                error_samples=2,
+                parse_status_counts={"ok": 1, "parse_error": 1, "empty": 0, "api_error": 0},
+            )

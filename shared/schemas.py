@@ -207,6 +207,7 @@ class SmellExperimentMetrics:
     total_samples: int
     valid_samples: int
     error_samples: int
+    parse_status_counts: dict[str, int] | None = None
 
     def __post_init__(self) -> None:
         self.validate()
@@ -228,8 +229,27 @@ class SmellExperimentMetrics:
                 "Inconsistent sample counts: valid_samples + error_samples must equal total_samples."
             )
 
+        if self.parse_status_counts is not None:
+            if not isinstance(self.parse_status_counts, dict):
+                raise SchemaValidationError("Field 'parse_status_counts' must be a mapping or None.")
+            for status_key, count in self.parse_status_counts.items():
+                if status_key not in VALID_PARSE_STATUSES:
+                    raise SchemaValidationError(
+                        f"Invalid key {status_key!r} in 'parse_status_counts'; expected {VALID_PARSE_STATUSES}."
+                    )
+                if not _is_strict_int(count) or count < 0:
+                    raise SchemaValidationError(
+                        f"Count for '{status_key}' in 'parse_status_counts' must be a non-negative integer."
+                    )
+            if sum(self.parse_status_counts.values()) != self.total_samples:
+                raise SchemaValidationError(
+                    "Inconsistent 'parse_status_counts': sum of counts must equal total_samples."
+                )
+
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> SmellExperimentMetrics:
+        raw_counts = data.get("parse_status_counts")
+        parsed_counts = dict(raw_counts) if raw_counts is not None else None
         return cls(
             accuracy=data.get("accuracy"),
             precision=data.get("precision"),
@@ -243,10 +263,11 @@ class SmellExperimentMetrics:
             total_samples=data["total_samples"],
             valid_samples=data["valid_samples"],
             error_samples=data["error_samples"],
+            parse_status_counts=parsed_counts,
         )
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "accuracy": self.accuracy,
             "precision": self.precision,
             "recall": self.recall,
@@ -260,6 +281,9 @@ class SmellExperimentMetrics:
             "valid_samples": self.valid_samples,
             "error_samples": self.error_samples,
         }
+        if self.parse_status_counts is not None:
+            payload["parse_status_counts"] = dict(self.parse_status_counts)
+        return payload
 
 
 @dataclass

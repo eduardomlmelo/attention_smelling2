@@ -9,6 +9,23 @@ SCHEMA_VERSION = "1.0.0"
 VALID_TRACKS: tuple[str, ...] = ("attention_smelling2", "crowdsmelling")
 VALID_BACKENDS: tuple[str, ...] = ("openai", "gemini", "jev", "local", "mock")
 VALID_PARSE_STATUSES: tuple[str, ...] = ("ok", "parse_error", "empty", "api_error")
+VALID_ERROR_POLICIES: tuple[str, ...] = ("exclude_invalid", "treat_as_incorrect")
+VALID_CORRECTION_METHODS: tuple[str, ...] = ("holm", "bonferroni", "none")
+VALID_MCNEMAR_MODES: tuple[str, ...] = ("auto", "exact", "asymptotic")
+VALID_POSTHOC_POLICIES: tuple[str, ...] = ("always", "if_cochran_significant")
+VALID_COMPARISON_AXES: tuple[str, ...] = (
+    "by_model",
+    "by_experiment",
+    "by_model_experiment",
+    "custom",
+)
+VALID_TEST_STATUSES: tuple[str, ...] = (
+    "executed",
+    "skipped_insufficient_runs",
+    "skipped_cochran_not_significant",
+    "insufficient_samples",
+    "degenerate_perfect_agreement",
+)
 SENSITIVE_KEY_PATTERNS: tuple[str, ...] = (
     "token",
     "key",
@@ -53,6 +70,10 @@ class BackendConfigError(BackendError):
 
 class PricingConfigError(BackendError):
     """Raised when the versioned pricing table is missing, malformed, or invalid."""
+
+
+class StatisticalAnalysisError(SharedFoundationError):
+    """Raised when paired alignment or statistical test execution fails validation."""
 
 
 from shared.config import (  # noqa: E402
@@ -102,12 +123,49 @@ from shared.backends import (  # noqa: E402
     create_backend,
     create_backend_from_yaml,
 )
+from shared.metrics import (  # noqa: E402
+    aggregate_telemetry,
+    build_metrics_report,
+    compute_smell_metrics,
+)
+from shared.parser import (  # noqa: E402
+    ParseResult,
+    build_instance_prediction,
+    parse_binary_response,
+    parse_llm_response,
+)
+from shared.statistical_tests import (  # noqa: E402
+    AlignedPairedDataset,
+    AlignmentSummary,
+    CochranQResult,
+    McNemarResult,
+    ScopeStatisticalResult,
+    StatisticalTestsReport,
+    align_paired_predictions,
+    load_predictions_csv,
+    run_cochran_q,
+    run_mcnemar_pair,
+    run_mcnemar_pairwise,
+    run_statistical_analysis,
+)
+from shared.stats_exporters import (  # noqa: E402
+    STATISTICAL_TESTS_CSV_COLUMNS,
+    export_statistical_artifacts,
+    export_statistical_tests_csv,
+    export_statistical_tests_json,
+)
 
 __all__ = [
     "SCHEMA_VERSION",
     "VALID_TRACKS",
     "VALID_BACKENDS",
     "VALID_PARSE_STATUSES",
+    "VALID_ERROR_POLICIES",
+    "VALID_CORRECTION_METHODS",
+    "VALID_MCNEMAR_MODES",
+    "VALID_POSTHOC_POLICIES",
+    "VALID_COMPARISON_AXES",
+    "VALID_TEST_STATUSES",
     "SENSITIVE_KEY_PATTERNS",
     "REDACTED_VALUE",
     "SharedFoundationError",
@@ -119,6 +177,7 @@ __all__ = [
     "BackendError",
     "BackendConfigError",
     "PricingConfigError",
+    "StatisticalAnalysisError",
     "DataConfig",
     "LLMConfig",
     "ExperimentConfig",
@@ -153,4 +212,27 @@ __all__ = [
     "RunTelemetryTracker",
     "create_backend",
     "create_backend_from_yaml",
+    "ParseResult",
+    "parse_binary_response",
+    "parse_llm_response",
+    "build_instance_prediction",
+    "compute_smell_metrics",
+    "aggregate_telemetry",
+    "build_metrics_report",
+    "AlignmentSummary",
+    "AlignedPairedDataset",
+    "CochranQResult",
+    "McNemarResult",
+    "ScopeStatisticalResult",
+    "StatisticalTestsReport",
+    "load_predictions_csv",
+    "align_paired_predictions",
+    "run_cochran_q",
+    "run_mcnemar_pair",
+    "run_mcnemar_pairwise",
+    "run_statistical_analysis",
+    "STATISTICAL_TESTS_CSV_COLUMNS",
+    "export_statistical_tests_json",
+    "export_statistical_tests_csv",
+    "export_statistical_artifacts",
 ]
