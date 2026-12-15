@@ -134,8 +134,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         f"(alpha={report.alpha}, error_policy={report.error_policy}, "
         f"correction={report.correction_method})."
     )
-    print(f"  JSON: {artifacts['statistical_tests_json']}")
-    print(f"  CSV : {artifacts['statistical_tests_csv']}")
+    print(f"  Tracks  : {', '.join(report.tracks_included)}")
+    print(f"  Datasets: {', '.join(report.datasets_included)}")
+    print(f"  JSON    : {artifacts['statistical_tests_json']}")
+    print(f"  CSV     : {artifacts['statistical_tests_csv']}")
     return 0
 
 

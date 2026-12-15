@@ -34,6 +34,8 @@ STATISTICAL_TESTS_CSV_COLUMNS: tuple[str, ...] = (
     "error_policy",
     "status",
     "note",
+    "tracks_included",
+    "datasets_included",
 )
 
 
@@ -69,6 +71,9 @@ def export_statistical_tests_csv(
         )
         writer.writeheader()
 
+        tracks_str = " | ".join(report.tracks_included)
+        datasets_str = " | ".join(report.datasets_included)
+
         for scope in report.scopes:
             cq = scope.cochran_q
             writer.writerow(
@@ -98,6 +103,8 @@ def export_statistical_tests_csv(
                     "error_policy": scope.alignment.error_policy,
                     "status": cq.status,
                     "note": cq.note,
+                    "tracks_included": tracks_str,
+                    "datasets_included": datasets_str,
                 }
             )
 
@@ -129,6 +136,8 @@ def export_statistical_tests_csv(
                         "error_policy": scope.alignment.error_policy,
                         "status": mc.status,
                         "note": mc.note,
+                        "tracks_included": tracks_str,
+                        "datasets_included": datasets_str,
                     }
                 )
     return path

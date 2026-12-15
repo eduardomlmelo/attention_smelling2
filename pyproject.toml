@@ -27,7 +27,7 @@ dev = [
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["shared*"]
+include = ["shared*", "attention_smelling2*", "crowdsmelling*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

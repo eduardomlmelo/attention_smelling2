@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import csv
 import math
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -316,6 +316,8 @@ class StatisticalTestsReport:
     posthoc_policy: str
     comparison_axes: list[str]
     scopes: list[ScopeStatisticalResult]
+    tracks_included: list[str] = field(default_factory=list)
+    datasets_included: list[str] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         self.validate()
@@ -346,6 +348,8 @@ class StatisticalTestsReport:
             "mcnemar_mode": self.mcnemar_mode,
             "posthoc_policy": self.posthoc_policy,
             "comparison_axes": list(self.comparison_axes),
+            "tracks_included": list(self.tracks_included),
+            "datasets_included": list(self.datasets_included),
             "scopes": [scope.to_dict() for scope in self.scopes],
         }
 
@@ -980,6 +984,8 @@ def run_statistical_analysis(
                     strict_exact_match=strict_exact_match,
                 )
             )
+        tracks_included = _ordered_unique([p.track for p in all_items])
+        datasets_included = _ordered_unique([p.dataset for p in all_items])
         return StatisticalTestsReport(
             schema_version=SCHEMA_VERSION,
             created_at=timestamp,
@@ -990,6 +996,8 @@ def run_statistical_analysis(
             posthoc_policy=posthoc_policy,
             comparison_axes=["custom"],
             scopes=scopes,
+            tracks_included=tracks_included,
+            datasets_included=datasets_included,
         )
 
     if isinstance(predictions, (str, bytes)) or not predictions:
@@ -1005,6 +1013,8 @@ def run_statistical_analysis(
     all_preds = list(predictions)
     experiments = _ordered_unique([p.experiment for p in all_preds])
     models = _ordered_unique([p.model for p in all_preds])
+    tracks_included = _ordered_unique([p.track for p in all_preds])
+    datasets_included = _ordered_unique([p.dataset for p in all_preds])
 
     for axis in axes:
         if axis == "by_model":
@@ -1119,4 +1129,6 @@ def run_statistical_analysis(
         posthoc_policy=posthoc_policy,
         comparison_axes=axes,
         scopes=scopes,
+        tracks_included=tracks_included,
+        datasets_included=datasets_included,
     )

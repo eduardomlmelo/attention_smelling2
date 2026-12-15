@@ -99,6 +99,8 @@ class ExperimentConfig:
     hyperparameters: dict[str, Any] = field(default_factory=dict)
     output_root: str = "results"
     schema_version: str = SCHEMA_VERSION
+    project_name: str | None = None
+    extra: dict[str, Any] = field(default_factory=dict)
 
     def validate(self) -> None:
         if not isinstance(self.track, str) or self.track not in VALID_TRACKS:
@@ -137,12 +139,18 @@ class ExperimentConfig:
             raise ConfigValidationError("Invalid config field 'hyperparameters': must be a mapping.")
         if not isinstance(self.output_root, str) or not self.output_root.strip():
             raise ConfigValidationError("Invalid config field 'output_root': must be a non-empty string.")
+        if self.project_name is not None and (
+            not isinstance(self.project_name, str) or not self.project_name.strip()
+        ):
+            raise ConfigValidationError("Invalid config field 'project_name': must be a non-empty string or None.")
+        if not isinstance(self.extra, dict):
+            raise ConfigValidationError("Invalid config field 'extra': must be a mapping.")
 
         self.data.validate(is_mock=self.is_mock)
         self.llm.validate()
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        payload: dict[str, Any] = {
             "schema_version": self.schema_version,
             "track": self.track,
             "dataset": self.dataset,
@@ -156,6 +164,11 @@ class ExperimentConfig:
             "hyperparameters": dict(self.hyperparameters),
             "output_root": self.output_root,
         }
+        if self.project_name is not None:
+            payload["project_name"] = self.project_name
+        if self.extra:
+            payload["extra"] = dict(self.extra)
+        return payload
 
 
 def load_config(config_path: Path | str) -> ExperimentConfig:
@@ -203,6 +216,12 @@ def load_config(config_path: Path | str) -> ExperimentConfig:
         extra=extra_llm,
     )
 
+    extra_raw = raw.get("extra", {})
+    if extra_raw is None:
+        extra_raw = {}
+    if not isinstance(extra_raw, dict):
+        raise ConfigValidationError("Invalid config field 'extra': must be a mapping.")
+
     config = ExperimentConfig(
         track=raw["track"],
         dataset=raw["dataset"],
@@ -216,6 +235,8 @@ def load_config(config_path: Path | str) -> ExperimentConfig:
         hyperparameters=raw.get("hyperparameters", {}) or {},
         output_root=raw.get("output_root", "results"),
         schema_version=str(raw.get("schema_version", SCHEMA_VERSION)),
+        project_name=raw.get("project_name"),
+        extra=extra_raw,
     )
     config.validate()
     return config

@@ -99,6 +99,11 @@ from shared.run_manager import (  # noqa: E402
     create_run_directory,
     setup_run_logger,
 )
+from shared.samples import (  # noqa: E402
+    PreparedSample,
+    build_deterministic_sample_id,
+    normalize_code_smell_key,
+)
 from shared.schemas import (  # noqa: E402
     InstancePrediction,
     MetricsReport,
@@ -191,6 +196,9 @@ __all__ = [
     "RunDirectory",
     "create_run_directory",
     "setup_run_logger",
+    "PreparedSample",
+    "build_deterministic_sample_id",
+    "normalize_code_smell_key",
     "InstancePrediction",
     "SmellExperimentMetrics",
     "TelemetrySummary",
