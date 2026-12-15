@@ -1,14 +1,30 @@
-# configs/smoke.yaml
-project_name: CodeSmellDetection_SMOKE
-
+schema_version: "1.0.0"
+project_name: "CodeSmellDetection_SMOKE"
+track: "attention_smelling2"
+dataset: "DACOSx"
+run_id: "att2_smoke"
 seed: 123
+is_mock: true
+output_root: "results"
 
 data:
-  download_url: "https://drive.google.com/file/d/10HycBTrSd1KSF4oyWp86sd8cIHI02tdy/view?usp=sharing"
+  raw_path: "attention_smelling2/data/smoke_dacosx.csv"
 
-model:
-  name: mock-model
-  max_output_tokens: 16
+llm:
+  backend: "mock"
+  model: "mock-model"
+  max_output_tokens: 64
+
+experiments:
+  - "EXP1"
+  - "EXP2"
+  - "EXP3"
+  - "EXP4"
+
+code_smells:
+  - "long_method"
+  - "long_parameter_list"
+  - "multifaceted_abstraction"
 
 hyperparameters:
   temperature: 0.0
@@ -16,4 +32,5 @@ hyperparameters:
   frequency_penalty: 0.0
   presence_penalty: 0.0
 
-smoke: true
+extra:
+  smoke_size: 4

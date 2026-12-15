@@ -1,32 +1,36 @@
-# configs/config.yaml
-
+schema_version: "1.0.0"
 project_name: "CodeSmellDetection_LLM"
-
-# Configurações de Reprodutibilidade
+track: "attention_smelling2"
+dataset: "DACOSx"
+run_id: "att2_dacosx_gemini"
 seed: 42
+is_mock: false
+output_root: "results"
 
-# Configurações de Dados
 data:
-  download_url: "https://drive.google.com/file/d/1M4ZTBWNLBqQgnLTLI5R_-_UXlmjvezlp/view?usp=sharing"
-  raw_path: "data/raw/MasterDataset.csv" # Caminho sugerido para salvar/ler localmente se necessário
+  raw_path: "attention_smelling2/data/raw/MasterDataset.csv"
+  source_url: "https://drive.google.com/file/d/1M4ZTBWNLBqQgnLTLI5R_-_UXlmjvezlp/view?usp=sharing"
 
-
-# Configurações do Modelo (LLM) - 
 llm:
-  backend: gemini
-  model: gemini-3.1-pro-preview
+  backend: "gemini"
+  model: "gemini-2.5-pro"
   max_output_tokens: 4096
 
-# Hiperparâmetros para o Experimento 4 (Tuning)
-hyperparameters:
-  reasoning_effort: 'None'
-  verbosity: 'Low'
+experiments:
+  - "EXP1"
+  - "EXP2"
+  - "EXP3"
+  - "EXP4"
 
-# Hiperparâmetros antigos(não são mais configuráveis)
-hyper_parameters:
+code_smells:
+  - "long_method"
+  - "long_parameter_list"
+  - "multifaceted_abstraction"
+
+hyperparameters:
   temperature: 0.3
   top_p: 0.9
   frequency_penalty: 0.5
   presence_penalty: 0.2
-  logprobs: True
-
+  reasoning_effort: "None"
+  verbosity: "Low"
