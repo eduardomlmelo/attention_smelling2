@@ -1,35 +1,26 @@
-# Documentação de Dados e Reprodutibilidade
+# Documentação de Dados e Reprodutibilidade — DACOSx (`attention_smelling2`)
 
-Este documento descreve a origem, a estrutura e o processo de preparação dos dados utilizados nos experimentos de detecção de *Code Smells*.
+Este documento descreve a origem, a preparação e a estrutura dos dados utilizados pela frente `attention_smelling2`.
 
-## 1. Origem dos Dados (Dataset)
+## 1. Origem dos Dados (DACOSx)
 
-O dataset base utilizado neste estudo é composto por amostras de código Java classificadas manualmente quanto à presença de *Code Smells*.
+- **Fonte Original:** https://zenodo.org/records/7570428
+- **Referência:** DACOS — A Manually Annotated Dataset of Code Smells (MSR 2023)
+- **URL de Download Configurada (`data.source_url`):** `https://drive.google.com/file/d/1M4ZTBWNLBqQgnLTLI5R_-_UXlmjvezlp/view?usp=sharing`
+- **Caminho Local Padrão (`data.raw_path`):** `attention_smelling2/data/raw/MasterDataset.csv`
+- **Fixture Offline (`smoke.yaml`):** `attention_smelling2/data/smoke_dacosx.csv`
 
-* **Fonte Original:** https://zenodo.org/records/7570428
-* **Citação:** https://conf.researchr.org/details/msr-2023/msr-2023-data-showcase/2/DACOS-A-Manually-Annotated-Dataset-of-Code-Smells
-* **Licença:** Sob permissão dos autores
-* **URL de Download Direto (Raw):** `https://drive.google.com/file/d/1f1uwAEeysZUJS1wgjFsyj07oJ5nMD_fs/view?usp=sharing`
-    * *Nota: Este link é utilizado automaticamente pelo script `main.py`.*
+Para baixar automaticamente o dataset completo na primeira execução (apenas fora do modo *mock*), passe `--download-dataset` ao comando CLI.
 
-## 2. Estrutura de Diretórios
+## 2. `sample_id` Determinístico e Saídas
 
-O projeto gera e organiza os dados automaticamente. A estrutura de diretórios esperada após a execução completa é:
+Cada instância preparada recebe um identificador determinístico e globalmente único no formato `dacosx:<code_smell>:<id>` (usando `sample_id` original do DACOSx ou hash SHA-256 determinístico como fallback), evitando colisões ao combinar execuções com a frente `crowdsmelling`.
 
-```text
-.
-├── main.py
-├── DataPreparation.py
-├── ...
-├── exp1_data/              # Dados gerados pelo Experimento 1
-│   ├── long_method.csv
-│   ├── long_list.csv
-│   └── multi_abstraction.csv
-├── exp2_data/              # Dados gerados pelo Experimento 2
-│   └── ...
-├── exp3_data/              # Dados gerados pelo Experimento 3
-│   └── ...
-└── exp4_data/              # Dados gerados pelo Experimento 4
-    └── ...
+Todos os artefatos de saída são gravados exclusivamente no diretório isolado `results/attention_smelling2/<run_id>/`:
 
-    
+- `run_config.yaml`
+- `predictions.csv`
+- `metrics.json`
+- `summary_table.csv`
+- `<run_id>.xlsx`
+- `run.log`
