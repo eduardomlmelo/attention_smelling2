@@ -1,0 +1,36 @@
+sample_id,package,complextype,method,method_source,class_source_code,is_long_method,LOC_method,CC_method,NOP_method,MAXNESTING_method,NOLV_method
+cm_1,com.jasml.compiler,SourceCodeParser,parseClassDeclaration,"public ClassDeclaration parseClassDeclaration() {
+    List<Field> fields = new ArrayList<>();
+    List<Method> methods = new ArrayList<>();
+    while (hasNextToken()) {
+        Token tok = nextToken();
+        if (tok.isField()) {
+            fields.add(parseField(tok));
+        } else if (tok.isMethod()) {
+            methods.add(parseMethod(tok));
+        } else if (tok.isInnerClass()) {
+            parseInnerClass(tok);
+        }
+    }
+    validateModifiers(fields, methods);
+    return new ClassDeclaration(fields, methods);
+}","public class SourceCodeParser {}",1,74,12,0,3,8
+cm_2,com.jasml.compiler,ConstantPoolGenerator,generateEntries,"public byte[] generateEntries(List<Constant> constants, SymbolTable symbols) {
+    ByteArrayOutputStream out = new ByteArrayOutputStream();
+    for (Constant c : constants) {
+        if (c.isUtf8()) {
+            writeUtf8(out, c.getValue());
+        } else if (c.isClassRef()) {
+            writeClassRef(out, symbols.resolve(c.getName()));
+        } else if (c.isMethodRef()) {
+            writeMethodRef(out, symbols.resolve(c.getOwner()), c.getName());
+        }
+    }
+    return out.toByteArray();
+}","public class ConstantPoolGenerator {}",1,62,9,2,2,6
+cm_3,com.jasml.helper,OpcodeHelper,getOpcodeName,"public String getOpcodeName(int opcode) {
+    return OPCODE_NAMES[opcode];
+}","public class OpcodeHelper {}",0,3,1,1,0,0
+cm_4,com.jasml.decompiler,JavaClassDumpper,getVersionString,"public String getVersionString(int major, int minor) {
+    return major + ""."" + minor;
+}","public class JavaClassDumpper {}",0,3,1,2,0,0

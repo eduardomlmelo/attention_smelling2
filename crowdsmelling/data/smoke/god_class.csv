@@ -1,0 +1,46 @@
+sample_id,package,complextype,class_source_code,is_god_class,WMC_type,LCOM5_type,ATFD_type,TCC_type,NOM_type,LOC_type
+gc_1,com.jasml.compiler,SourceCodeParser,"public class SourceCodeParser {
+    private Lexer lexer;
+    private SymbolTable symbols;
+    private ConstantPool pool;
+    private ErrorReporter errors;
+    public ClassFile parseAll() { return null; }
+    public void parseImports() {}
+    public void parseFields() {}
+    public void parseMethods() {}
+    public void parseAnnotations() {}
+    public void emitBytecode() {}
+    public void optimizeControlFlow() {}
+    public void resolveTypes() {}
+}",1,58,0.89,14,0.18,22,420
+gc_2,com.jasml.decompiler,JavaClassDumpper,"public class JavaClassDumpper {
+    private DataInputStream stream;
+    private StringBuilder buffer;
+    public void dumpHeader() {}
+    public void dumpConstantPool() {}
+    public void dumpInterfaces() {}
+    public void dumpFields() {}
+    public void dumpMethods() {}
+    public void dumpAttributes() {}
+    public void formatOutput() {}
+}",1,44,0.81,9,0.24,18,310
+gc_3,com.jasml.helper,OpcodeInfo,"public class OpcodeInfo {
+    private final int code;
+    private final String mnemonic;
+    public OpcodeInfo(int code, String mnemonic) {
+        this.code = code;
+        this.mnemonic = mnemonic;
+    }
+    public int getCode() { return code; }
+    public String getMnemonic() { return mnemonic; }
+}",0,5,0.1,0,1.0,3,16
+gc_4,com.jasml.ast,LineNumberEntry,"public class LineNumberEntry {
+    private final int startPc;
+    private final int lineNumber;
+    public LineNumberEntry(int startPc, int lineNumber) {
+        this.startPc = startPc;
+        this.lineNumber = lineNumber;
+    }
+    public int getStartPc() { return startPc; }
+    public int getLineNumber() { return lineNumber; }
+}",0,5,0.1,0,1.0,3,16

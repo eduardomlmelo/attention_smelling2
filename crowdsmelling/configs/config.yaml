@@ -1,0 +1,41 @@
+schema_version: "1.0.0"
+project_name: "Crowdsmelling_SBES25"
+track: "crowdsmelling"
+dataset: "Crowdsmelling"
+run_id: "crowd_sbes25_gemini"
+seed: 42
+is_mock: false
+output_root: "results"
+
+data:
+  raw_path: "crowdsmelling/data/raw"
+  source_url: "https://drive.google.com/file/d/1-2e7WrESm2TC59ZLyygQS6FfWKYsF9N1/view?usp=drive_link"
+
+llm:
+  backend: "gemini"
+  model: "gemini-2.5-pro"
+  max_output_tokens: 4096
+
+experiments:
+  - "EXP1"
+  - "EXP2"
+  - "EXP3"
+  - "EXP4"
+
+code_smells:
+  - "long_method"
+  - "god_class"
+  - "feature_envy"
+
+hyperparameters:
+  temperature: 0.3
+  top_p: 0.9
+  frequency_penalty: 0.5
+  presence_penalty: 0.2
+
+extra:
+  dataset_sources:
+    long_method: "https://drive.google.com/file/d/1-2e7WrESm2TC59ZLyygQS6FfWKYsF9N1/view?usp=drive_link"
+    god_class: "https://drive.google.com/file/d/1hMlj6g_cQBuEyBo2NdppRT2ULW876ju9/view?usp=sharing"
+    feature_envy: "https://drive.google.com/file/d/1FqQX2acoDGUAmj6i3VU4jKG4-ZbiG6e5/view?usp=drive_link"
+    jasml_zip: "https://drive.google.com/uc?id=1-D7de0s38uMXm2ysQz8GAAgNPJJ0KZGA&export=download"

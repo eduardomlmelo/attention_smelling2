@@ -1,0 +1,36 @@
+schema_version: "1.0.0"
+project_name: "Crowdsmelling_SMOKE"
+track: "crowdsmelling"
+dataset: "Crowdsmelling"
+run_id: "crowd_smoke"
+seed: 123
+is_mock: true
+output_root: "results"
+
+data:
+  raw_path: "crowdsmelling/data/smoke"
+
+llm:
+  backend: "mock"
+  model: "mock-model"
+  max_output_tokens: 64
+
+experiments:
+  - "EXP1"
+  - "EXP2"
+  - "EXP3"
+  - "EXP4"
+
+code_smells:
+  - "long_method"
+  - "god_class"
+  - "feature_envy"
+
+hyperparameters:
+  temperature: 0.0
+  top_p: 1.0
+  frequency_penalty: 0.0
+  presence_penalty: 0.0
+
+extra:
+  smoke_size: 4

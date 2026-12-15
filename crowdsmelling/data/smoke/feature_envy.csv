@@ -1,0 +1,18 @@
+sample_id,package,complextype,method,method_source,class_source_code,is_feature_envy,ATFD_method,FDP_method,LAA_method,FANOUT_method,LOC_method
+fe_1,com.jasml.decompiler,MethodBodyRenderer,renderInstruction,"public String renderInstruction(Instruction inst, ConstantPool pool, LabelMap labels) {
+    String op = pool.getMnemonic(inst.getOpcode());
+    String target = labels.resolveTarget(inst.getOffset());
+    int line = pool.findLineNumber(inst.getPc());
+    return pool.formatHeader(line) + op + "" "" + target + pool.getSuffix(inst.getFlags());
+}","public class MethodBodyRenderer {}",1,7,3,0.14,4,14
+fe_2,com.jasml.compiler,CodeValidator,checkMethodSignature,"public boolean checkMethodSignature(MethodNode node, TypeResolver resolver) {
+    String ret = resolver.resolveReturnType(node.getReturnToken());
+    List<String> params = resolver.resolveParamTypes(node.getParamTokens());
+    return resolver.isAccessible(node.getOwner()) && resolver.matchesHierarchy(ret, params);
+}","public class CodeValidator {}",1,6,2,0.18,3,11
+fe_3,com.jasml.ast,FieldNode,getFullSignature,"public String getFullSignature() {
+    return this.visibility + "" "" + this.typeName + "" "" + this.fieldName;
+}","public class FieldNode {}",0,0,0,1.0,0,4
+fe_4,com.jasml.helper,ByteBufferCursor,remaining,"public int remaining() {
+    return this.limit - this.position;
+}","public class ByteBufferCursor {}",0,0,0,1.0,0,4
